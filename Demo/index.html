@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Go-Vex Morelia | Showroom Digital NFC & QR</title>
+  <meta name="description" content="Explora ejemplos reales e interactivos de cómo funciona el Kit Mostrador Go-Vex (Placa NFC + QR + Página Web Personalizada) para negocios en Morelia." />
+  <meta name="theme-color" content="#0B0F19" />
+
+  <!-- Google Fonts: Inter + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0F19',
+            surfaceDark: '#1E293B',
+            midnight: '#131B2E',
+            textContrast: '#F8FAFC',
+            textMuted: '#94A3B8',
+            electric: '#3B82F6',
+            brandBlue: '#2563EB',
+            canvas: '#F6F8FB',
+            slateDark: '#1E293B',
+            muted: '#64748B',
+            inkSoft: '#475569',
+            iconTint: '#EFF6FF',
+            hairline: '#E2E8F0',
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          letterSpacing: {
+            editorial: '-0.03em',
+          },
+          boxShadow: {
+            glow: '0 14px 36px -8px rgba(59, 130, 246, 0.48)',
+            phone: '0 30px 80px -15px rgba(0, 0, 0, 0.72)',
+            card: '0 12px 32px -8px rgba(11, 15, 25, 0.08), 0 2px 6px -1px rgba(11, 15, 25, 0.04)',
+            cardHover: '0 16px 38px -8px rgba(11, 15, 25, 0.12), 0 4px 10px -2px rgba(11, 15, 25, 0.05)',
+            pill: '0 8px 22px -6px rgba(11, 15, 25, 0.34)',
+            waGlow: '0 10px 22px -5px rgba(37, 99, 235, 0.42)',
+            sheet: '0 -16px 48px -12px rgba(11, 15, 25, 0.24)',
+          },
+          keyframes: {
+            sheenSweep: {
+              '0%': { transform: 'translateX(-160%) skewX(-22deg)' },
+              '38%, 100%': { transform: 'translateX(360%) skewX(-22deg)' },
+            },
+            dashFlow: {
+              to: { strokeDashoffset: '-28' },
+            },
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-5px)' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.32', transform: 'translate(-50%, 0) scale(1)' },
+              '50%': { opacity: '0.52', transform: 'translate(-50%, 0) scale(1.06)' },
+            },
+          },
+          animation: {
+            sheen: 'sheenSweep 4.2s ease-in-out infinite',
+            dashFlow: 'dashFlow 1.2s linear infinite',
+            floatSlow: 'floatSlow 5.5s ease-in-out infinite',
+            pulseGlow: 'pulseGlow 6s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Transición Blur-Dissolve estilo Apple */
+    .smooth-screen {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0px);
+      transition:
+        opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.36s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity, filter;
+      touch-action: pan-y;
+    }
+
+    .modal-backdrop {
+      transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity;
+    }
+
+    .modal-stage {
+      transition:
+        opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity, filter;
+    }
+
+    .subpage-view {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+      will-change: transform, opacity;
+    }
+
+    @keyframes itemPop {
+      0% { opacity: 0; transform: translateY(8px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .bento-pop {
+      animation: itemPop 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-textContrast font-sans antialiased selection:bg-electric selection:text-white overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- 1. NAVBAR MINIMALISTA                                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5 focus:outline-none">
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2.5" y="2.5" width="35" height="35" rx="4" stroke="#F8FAFC" stroke-width="2.8"/>
+          <rect x="9" y="9" width="9" height="9" rx="1.4" fill="#F8FAFC"/>
+          <rect x="22" y="9" width="9" height="9" rx="1.4" fill="#3B82F6"/>
+          <rect x="9" y="22" width="9" height="9" rx="1.4" fill="#F8FAFC"/>
+          <circle cx="26.5" cy="26.5" r="4.5" fill="#F8FAFC"/>
+        </svg>
+        <span class="font-bold text-lg tracking-tight text-textContrast">Go-Vex</span>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <span class="hidden sm:inline-block text-[11px] font-semibold uppercase tracking-[0.18em] text-textMuted">
+          Showroom Digital
+        </span>
+        <a
+          href="https://wa.me/524434796559?text=Hola%20Go-Vex%20Morelia%2C%20vi%20el%20Showroom%20y%20me%20gustar%C3%ADa%20solicitar%20mi%20Kit%20de%20%24599%20MXN."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-electric hover:bg-brandBlue text-white text-xs font-semibold shadow-glow transition-all active:scale-95"
+        >
+          <span>Solicitar la mía</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- 2. HERO + SHOWROOM INTERACTIVO (BLUR-DISSOLVE FLUIDO)               -->
+    <!-- =================================================================== -->
+    <section class="relative pt-8 pb-14 sm:pt-12 sm:pb-20 overflow-hidden">
+      <!-- Destello radial dinámico -->
+      <div
+        id="ambient-stage-glow"
+        class="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-[560px] h-[380px] rounded-full animate-pulseGlow transition-colors duration-500"
+        style="background: radial-gradient(circle, rgba(200, 155, 60, 0.35) 0%, rgba(11, 15, 25, 0) 70%);"
+      ></div>
+
+      <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-electric">
+          Diseños que conectan · Morelia
+        </p>
+        <h1 class="mt-2 text-3xl sm:text-5xl font-bold tracking-editorial text-textContrast leading-[1.12]">
+          Tu negocio. A un solo toque.
+        </h1>
+        <p class="mt-2.5 text-sm sm:text-base text-textMuted max-w-xl mx-auto leading-relaxed">
+          Desliza a los lados para explorar ejemplos por giro o toca el celular para probar cómo funciona en vivo.
+        </p>
+
+        <!-- Badge indicador -->
+        <div class="mt-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-xs font-medium text-slate-200">
+          <span id="stage-live-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="stage-counter-label">Ejemplo 1 de 5 · Desliza o toca para probar</span>
+        </div>
+
+        <!-- ESCENARIO DEL CARRUSEL -->
+        <div class="mt-6 flex items-center justify-center gap-0 sm:gap-8">
+          <!-- Flecha Izquierda (Desktop) -->
+          <button
+            id="prev-demo-btn"
+            type="button"
+            aria-label="Diseño anterior"
+            class="hidden sm:flex w-12 h-12 rounded-full bg-surfaceDark/90 hover:bg-slate-700 border border-white/15 text-textContrast items-center justify-center shrink-0 shadow-lg transition-all hover:scale-105 active:scale-90"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+
+          <!-- Marco del iPhone Completo -->
+          <div id="carousel-phone-frame" class="w-[322px] sm:w-[352px] mx-auto rounded-[42px] bg-[#161C2A] border-[6px] border-[#293347] p-2.5 shadow-phone transition-all duration-300 select-none animate-floatSlow">
+            <!-- Dynamic Island -->
+            <div class="w-24 h-4 bg-obsidian rounded-full mx-auto mb-2"></div>
+
+            <!-- Pantalla completa Bento con desvanecido suave -->
+            <div id="preview-card-screen" class="smooth-screen relative w-full h-[568px] sm:h-[592px] rounded-[32px] overflow-hidden flex flex-col justify-between bg-canvas text-obsidian tracking-editorial cursor-pointer">
+              <!-- Se renderiza dinámicamente con JS -->
+            </div>
+          </div>
+
+          <!-- Flecha Derecha (Desktop) -->
+          <button
+            id="next-demo-btn"
+            type="button"
+            aria-label="Siguiente diseño"
+            class="hidden sm:flex w-12 h-12 rounded-full bg-surfaceDark/90 hover:bg-slate-700 border border-white/15 text-textContrast items-center justify-center shrink-0 shadow-lg transition-all hover:scale-105 active:scale-90"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
+        <!-- Controles inferiores: Flechas táctiles + Puntos + Simular NFC -->
+        <div class="mt-5 flex flex-col items-center">
+          <div class="flex items-center justify-center gap-3.5">
+            <button
+              id="mobile-prev-btn"
+              type="button"
+              aria-label="Anterior"
+              class="sm:hidden w-9 h-9 rounded-full bg-surfaceDark border border-white/15 text-textContrast flex items-center justify-center active:scale-90 transition-transform"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+
+            <div id="carousel-dots" class="flex items-center gap-2"></div>
+
+            <button
+              id="mobile-next-btn"
+              type="button"
+              aria-label="Siguiente"
+              class="sm:hidden w-9 h-9 rounded-full bg-surfaceDark border border-white/15 text-textContrast flex items-center justify-center active:scale-90 transition-transform"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <div id="active-demo-meta" class="transition-opacity duration-300">
+            <h2 id="active-demo-title" class="mt-4 text-xl sm:text-2xl font-bold text-textContrast tracking-tight">
+              Monarca Barber Club
+            </h2>
+            <p id="active-demo-category" class="text-xs sm:text-sm text-textMuted mt-0.5">
+              Barbería & Grooming · Morelia, Michoacán
+            </p>
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              id="open-interactive-demo-btn"
+              type="button"
+              class="min-h-[48px] px-7 py-3 rounded-full bg-electric hover:bg-brandBlue text-white text-sm font-semibold shadow-glow inline-flex items-center gap-2 transition-all hover:scale-[1.02] active:scale-95"
+            >
+              <span>Probar demo interactiva</span>
+              <span>→</span>
+            </button>
+
+            <button
+              type="button"
+              id="carousel-sim-nfc-btn"
+              class="min-h-[48px] inline-flex items-center gap-2 px-4 py-3 rounded-full bg-white/[0.07] hover:bg-white/[0.13] border border-white/[0.15] text-xs font-medium text-slate-200 transition-all active:scale-95"
+            >
+              <svg class="w-4 h-4 text-electric" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0"/></svg>
+              <span>Toque NFC</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FRANJA DE 3 BENEFICIOS -->
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 mt-12">
+        <div class="rounded-2xl bg-surfaceDark/90 border border-white/10 grid grid-cols-3 divide-x divide-white/10 py-5 px-2 text-center">
+          <div class="px-2">
+            <p class="text-sm sm:text-lg font-bold text-textContrast">100%</p>
+            <p class="text-[11px] sm:text-xs text-textMuted mt-0.5">Personalizada con tu marca</p>
+          </div>
+          <div class="px-2">
+            <p class="text-sm sm:text-lg font-bold text-electric">2 en 1</p>
+            <p class="text-[11px] sm:text-xs text-textMuted mt-0.5">Placa Google + Página Web</p>
+          </div>
+          <div class="px-2">
+            <p class="text-sm sm:text-lg font-bold text-textContrast">$0 / mes</p>
+            <p class="text-[11px] sm:text-xs text-textMuted mt-0.5">Pago único contra entrega</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. SECCIÓN CLARA: CÓMO ATRAE MÁS CLIENTES A TU NEGOCIO              -->
+    <!-- =================================================================== -->
+    <section class="bg-white text-obsidian py-16 sm:py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+          <div class="md:col-span-5">
+            <div class="rounded-3xl bg-canvas border border-hairline p-6 shadow-card">
+              <div class="rounded-2xl bg-white p-5 border border-hairline text-center shadow-sm">
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-brandBlue text-[10px] font-bold uppercase tracking-wider">
+                  En tu mostrador o caja
+                </span>
+                <div class="mt-4 mx-auto w-24 h-24 rounded-2xl bg-canvas border border-hairline flex flex-col items-center justify-center">
+                  <svg class="w-9 h-9" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                    <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                  </svg>
+                  <span class="text-amber-400 text-xs mt-1 tracking-tighter">★★★★★</span>
+                </div>
+                <p class="mt-3 text-sm font-bold text-obsidian">Placa Inteligente NFC + QR</p>
+                <p class="text-xs text-slate-500 mt-1">
+                  Diseño oficial reconocible que invita a calificar al instante
+                </p>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between px-2 text-xs font-medium text-slate-600">
+                <span>✓ Chip NFC integrado</span>
+                <span>✓ Código QR impreso</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="md:col-span-7 space-y-4">
+            <p class="text-xs font-bold uppercase tracking-widest text-brandBlue">
+              Diseñada para atraer más clientes
+            </p>
+            <h2 class="text-2xl sm:text-4xl font-bold text-obsidian tracking-editorial leading-[1.15]">
+              Tu negocio en un solo lugar.
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+              Cuando alguien busca dónde ir en Morelia, Google muestra primero a los negocios con más reseñas. Tu placa física cumple una función principal: <strong>acumular reseñas 5★ en segundos</strong>; y al abrirse en el celular muestra <strong>tu página web personalizada</strong> con todos tus datos.
+            </p>
+
+            <ul class="pt-2 space-y-3 text-sm font-medium text-obsidian">
+              <li class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-blue-50 text-brandBlue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                <span>Posicionamiento en Google Maps para que te elijan primero</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-blue-50 text-brandBlue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                <span>Wi-Fi en 1 toque, WhatsApp, redes y catálogo sin instalar apps</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-6 h-6 rounded-full bg-blue-50 text-brandBlue flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+                <span>Enlace listo para poner también en tu perfil de Instagram y Facebook</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. SECCIÓN OSCURA: QUÉ INCLUYE TU KIT GO-VEX                        -->
+    <!-- =================================================================== -->
+    <section class="bg-obsidian text-textContrast py-16 sm:py-20 border-t border-white/10">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center max-w-xl mx-auto mb-12">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-electric">
+            Todo incluido en tu kit
+          </p>
+          <h2 class="mt-2 text-2xl sm:text-4xl font-bold tracking-editorial">
+            Una placa. Muchas formas de conectar.
+          </h2>
+          <p class="mt-2.5 text-sm text-textMuted">
+            Llega a tus clientes tanto en tu local físico como en tus redes sociales.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="rounded-2xl bg-surfaceDark border border-white/10 p-6 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-electric/15 text-electric flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-textContrast">Placa Física NFC + QR</h3>
+            <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+              Lista para colocar en tu caja, barra o recepción. Compatible con iPhone y Android sin descargar ninguna aplicación.
+            </p>
+            <p class="text-[11px] font-mono text-electric pt-1">Mostrador · Recepción · Mesas</p>
+          </div>
+
+          <div class="rounded-2xl bg-surfaceDark border border-white/10 p-6 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-electric/15 text-electric flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-textContrast">Página Web Personalizada</h3>
+            <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+              Diseñada con tu logo y colores. Reúne reseñas, clave de Wi-Fi para copiar en 1 toque, WhatsApp, ubicación y servicios.
+            </p>
+            <p class="text-[11px] font-mono text-electric pt-1">Instagram · Facebook · WhatsApp</p>
+          </div>
+
+          <div class="rounded-2xl bg-surfaceDark border border-white/10 p-6 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-electric/15 text-electric flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+            </div>
+            <h3 class="text-base font-bold text-textContrast">Más Reseñas en Google</h3>
+            <p class="text-xs sm:text-sm text-textMuted leading-relaxed">
+              Elimina la flojera de buscar tu negocio manualmente. Tus clientes califican en 5 segundos antes de salir de tu local.
+            </p>
+            <p class="text-[11px] font-mono text-electric pt-1">Google Maps · Posicionamiento Local</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. PREGUNTAS FRECUENTES                                             -->
+    <!-- =================================================================== -->
+    <section class="bg-white text-obsidian py-16 sm:py-20">
+      <div class="max-w-2xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10">
+          <p class="text-xs font-bold uppercase tracking-widest text-brandBlue">
+            Preguntas frecuentes
+          </p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-editorial">
+            Todo lo que necesitas saber antes de pedir el tuyo.
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          <div class="faq-item rounded-2xl border border-hairline bg-canvas/60 overflow-hidden">
+            <button type="button" class="faq-btn w-full px-5 py-4 flex items-center justify-between gap-4 text-left text-sm font-semibold text-obsidian">
+              <span>¿En cuánto tiempo estará lista mi placa y página web?</span>
+              <span class="faq-icon text-brandBlue text-lg font-bold">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              De 2 a 4 días hábiles una vez que nos compartes el nombre de tu negocio, tu logo y los enlaces que deseas incluir. Te mandamos vista previa antes de entregarte.
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-hairline bg-canvas/60 overflow-hidden">
+            <button type="button" class="faq-btn w-full px-5 py-4 flex items-center justify-between gap-4 text-left text-sm font-semibold text-obsidian">
+              <span>¿Qué información necesito enviar para empezar?</span>
+              <span class="faq-icon text-brandBlue text-lg font-bold">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Únicamente el nombre de tu negocio, tu logo (si cuentas con uno), el enlace de tu perfil en Google Maps, tu WhatsApp, redes sociales y la clave de Wi-Fi si quieres incluirla (cualquier dato que prefieras omitir se quita sin problema).
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-hairline bg-canvas/60 overflow-hidden">
+            <button type="button" class="faq-btn w-full px-5 py-4 flex items-center justify-between gap-4 text-left text-sm font-semibold text-obsidian">
+              <span>¿Tiene mensualidades o rentas ocultas?</span>
+              <span class="faq-icon text-brandBlue text-lg font-bold">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Ninguna. El Kit Mostrador Go-Vex tiene un costo de <strong>$599 MXN en pago único</strong>. No pagas rentas mensuales ni anualidades y aquí en Morelia liquidas contra entrega en tu negocio.
+            </div>
+          </div>
+
+          <div class="faq-item rounded-2xl border border-hairline bg-canvas/60 overflow-hidden">
+            <button type="button" class="faq-btn w-full px-5 py-4 flex items-center justify-between gap-4 text-left text-sm font-semibold text-obsidian">
+              <span>¿Mis clientes necesitan instalar alguna aplicación?</span>
+              <span class="faq-icon text-brandBlue text-lg font-bold">+</span>
+            </button>
+            <div class="faq-content hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              No. Funciona de inmediato al acercar cualquier teléfono con NFC o al escanear el código QR con la cámara normal de iPhone o Android.
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 rounded-3xl bg-obsidian text-textContrast p-7 sm:p-9 text-center shadow-xl">
+          <h3 class="text-xl sm:text-2xl font-bold tracking-tight">
+            ¿Listo para tener el tuyo en tu mostrador?
+          </h3>
+          <p class="mt-2 text-xs sm:text-sm text-textMuted max-w-md mx-auto">
+            Escríbenos por WhatsApp, dinos el nombre de tu negocio y te armamos una vista previa sin compromiso.
+          </p>
+          <a
+            href="https://wa.me/524434796559?text=Hola%20Go-Vex%20Morelia%2C%20ya%20prob%C3%A9%20el%20Showroom%20y%20me%20gustar%C3%ADa%20que%20dise%C3%B1aran%20mi%20Kit%20de%20%24599%20MXN."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 min-h-[48px] px-7 py-3 rounded-full bg-electric hover:bg-brandBlue text-white text-sm font-semibold shadow-glow inline-flex items-center justify-center gap-2 transition-all active:scale-95"
+          >
+            <span>Pedir vista previa gratis por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-obsidian border-t border-white/10 py-6 text-center text-xs text-textMuted">
+    Go-Vex · Morelia, Michoacán · Pago único sin mensualidades
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL INTERACTIVO DE DEMO BENTO COMPLETA (BLUR-DISSOLVE)              -->
+  <!-- ===================================================================== -->
+  <div
+    id="demo-modal"
+    aria-hidden="true"
+    class="modal-backdrop fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 opacity-0 pointer-events-none overflow-y-auto"
+  >
+    <div id="modal-stage-wrapper" class="modal-stage relative w-full max-w-[500px] flex flex-col items-center my-auto opacity-0 scale-[0.95] blur-[6px]">
+
+      <!-- Barra superior del modal -->
+      <div class="w-full max-w-[356px] flex items-center justify-between mb-2 px-1 gap-1.5">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <button
+            id="modal-prev-btn-top"
+            type="button"
+            aria-label="Demo anterior"
+            class="sm:hidden w-8 h-8 rounded-full bg-surfaceDark border border-white/15 text-textContrast flex items-center justify-center text-sm font-bold active:scale-90 transition-transform shrink-0"
+          >
+            ‹
+          </button>
+          <span id="modal-demo-badge" class="px-3 py-1 rounded-full bg-surfaceDark border border-white/15 text-[11px] font-semibold text-textContrast truncate">
+            1 / 5 · Monarca Barber Club
+          </span>
+          <button
+            id="modal-next-btn-top"
+            type="button"
+            aria-label="Siguiente demo"
+            class="sm:hidden w-8 h-8 rounded-full bg-surfaceDark border border-white/15 text-textContrast flex items-center justify-center text-sm font-bold active:scale-90 transition-transform shrink-0"
+          >
+            ›
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="modal-sim-nfc-btn"
+            type="button"
+            class="px-2.5 py-1.5 rounded-full bg-surfaceDark hover:bg-slate-700 border border-white/15 text-electric text-[11px] font-semibold inline-flex items-center gap-1 transition-colors active:scale-95"
+          >
+            <span>NFC</span>
+          </button>
+          <button
+            id="close-demo-modal-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-full bg-white text-obsidian text-xs font-bold hover:bg-slate-200 transition-colors active:scale-95"
+          >
+            Cerrar ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Escenario del Teléfono + Flechas Izquierda y Derecha -->
+      <div class="w-full flex items-center justify-center gap-0 sm:gap-5">
+        <!-- Flecha Izquierda Modal (Desktop) -->
+        <button
+          id="modal-prev-btn"
+          type="button"
+          aria-label="Demo anterior"
+          class="hidden sm:flex w-11 h-11 rounded-full bg-surfaceDark/90 hover:bg-slate-700 border border-white/15 text-textContrast items-center justify-center shrink-0 shadow-xl transition-all hover:scale-105 active:scale-90"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+
+        <!-- Teléfono Interactivo Completo -->
+        <div id="modal-phone-frame" class="w-[324px] sm:w-[354px] mx-auto rounded-[42px] bg-[#161C2A] border-[6px] border-[#293347] p-2.5 shadow-phone transition-all duration-300">
+          <div class="w-24 h-4 bg-obsidian rounded-full mx-auto mb-2"></div>
+
+          <!-- CONTENEDOR BENTO COMPLETO -->
+          <div id="live-bento-container" class="smooth-screen relative w-full h-[572px] sm:h-[596px] rounded-[32px] overflow-hidden flex flex-col justify-between bg-canvas text-obsidian tracking-editorial">
+            <!-- Se rellena dinámicamente con JS -->
+          </div>
+        </div>
+
+        <!-- Flecha Derecha Modal (Desktop) -->
+        <button
+          id="modal-next-btn"
+          type="button"
+          aria-label="Siguiente demo"
+          class="hidden sm:flex w-11 h-11 rounded-full bg-surfaceDark/90 hover:bg-slate-700 border border-white/15 text-textContrast items-center justify-center shrink-0 shadow-xl transition-all hover:scale-105 active:scale-90"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <!-- Indicadores rápidos inferiores dentro del modal -->
+      <div id="modal-dots" class="mt-3 flex items-center gap-2"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT DEL SHOWROOM, SWIPE TÁCTIL Y BLUR-DISSOLVE                 -->
+  <!-- ===================================================================== -->
+  <script>
+    const ICONS = {
+      googleG: `<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.24 10.285V14.4h6.806c-.275 1.765-2.056 5.174-6.806 5.174-4.095 0-7.439-3.389-7.439-7.574s3.345-7.574 7.439-7.574c2.33 0 3.891.989 4.785 1.849l3.254-3.138C18.189 1.186 15.479 0 12.24 0c-6.635 0-12 5.365-12 12s5.365 12 12 12c6.926 0 11.52-4.869 11.52-11.726 0-.788-.085-1.39-.189-1.989H12.24z"/></svg>`,
+      googleColor: `<svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/></svg>`,
+      whatsapp: `<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.031 2C6.512 2 2.022 6.489 2.022 12.008c0 1.763.46 3.485 1.335 5.002L2 22l5.118-1.341a9.967 9.967 0 004.913 1.292h.004c5.518 0 10.008-4.489 10.008-10.008C22.043 6.489 17.55 2 12.031 2zm5.828 14.132c-.246.693-1.425 1.326-1.976 1.409-.506.076-1.163.108-1.878-.119-.435-.138-.993-.323-1.709-.632-3.008-1.298-4.972-4.337-5.122-4.537-.15-.2-1.224-1.629-1.224-3.108 0-1.479.774-2.206 1.049-2.506.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.515.25.6.85 2.077.925 2.227.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.671 2.08 1.148 1.024 2.116 1.341 2.416 1.491.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z"/></svg>`,
+      instagram: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`,
+      facebook: `<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.29-1.73 1.76-1.73z"/></svg>`,
+      grid: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /></svg>`,
+      wifi: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14.08 0" /><path d="M1.42 9a16 16 0 0 1 21.16 0" /><path d="M8.53 16.11a6 6 0 0 1 6.95 0" /><line x1="12" y1="20" x2="12.01" y2="20" /></svg>`,
+      pin: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>`,
+      clock: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>`,
+      star: `<svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`,
+      check: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+    };
+
+    const DEMOS = [
+      {
+        id: "monarca",
+        name: "Monarca Barber Club",
+        category: "Barbería & Grooming · Morelia, Mich.",
+        address: "Av. Acueducto #1420 · Chapultepec Norte",
+        igHandle: "@monarca.barber",
+        igPosts: "148",
+        igFollowers: "2,480",
+        igFollowing: "186",
+        igBio1: "Barbería & Grooming de precisión 💈",
+        igBio2: "Fade · Ritual de barba con toalla caliente · Bebida de cortesía",
+        fbSub: "Barbería · Chapultepec Norte, Morelia",
+        fbPost: "Agenda tu corte o ritual de barba sin filas. Incluye lavado, estilizado con productos premium y bebida de cortesía.",
+        fbLikes: 124,
+        headerBg: "linear-gradient(145deg, #0D0D0F 0%, #1A1A1E 58%, #26262B 100%)",
+        glowColor: "rgba(200, 155, 60, 0.34)",
+        dotColor: "#C89B3C",
+        canvasBg: "#F7F6F2",
+        primaryDark: "#111113",
+        accentColor: "#C89B3C",
+        accentGradient: "linear-gradient(135deg, #B0852B 0%, #D4A94A 100%)",
+        tintBg: "#FAF3E3",
+        avatarBg: "#111113",
+        starIconColor: "#C89B3C",
+        logoSvg: `
+          <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="21" stroke="#C89B3C" stroke-width="1.5" stroke-opacity="0.75"/>
+            <path d="M17.5 16L20 12.2L24 15L28 12.2L30.5 16H17.5Z" fill="#C89B3C"/>
+            <path d="M14.5 32.5V19.5H17.8L24 27.2L30.2 19.5H33.5V32.5H30.3V24.2L24.8 31H23.2L17.7 24.2V32.5H14.5Z" fill="#F7F6F2"/>
+            <rect x="20.5" y="35.2" width="7" height="1.6" rx="0.8" fill="#C89B3C"/>
+          </svg>`,
+        primaryActionLabel: "Agendar",
+        servicesTitle: "Cortes y precios",
+        sheetHeading: "Menú de Servicios",
+        sheetSub: "Incluye bebida de cortesía · Chapultepec Norte",
+        wifiSsid: "Monarca_Barber_5G",
+        wifiPass: "Monarca2026",
+        reviewDefault: "Excelente servicio en Morelia, el fade y el ritual de barba con toalla caliente quedaron de 10.",
+        reviewTags: ["Fade muy limpio.", "Toalla caliente.", "Muy puntuales."],
+        waGreeting: "¡Qué tal! 💈 Bienvenido a <strong>Monarca Barber Club</strong>. Elige un servicio rápido para apartar tu horario hoy.",
+        waChips: [
+          { label: "Corte + Barba ($350)", msg: "Hola, quiero agendar Corte + Barba Ritual ($350) para hoy." },
+          { label: "Corte Fade ($220)", msg: "Hola, quiero agendar Corte Clásico / Fade ($220)." }
+        ],
+        waAutoReply: "¡Listo! 💈 Hoy tenemos lugar disponible a las <strong>5:00 PM</strong> y <strong>6:30 PM</strong>. ¿Cuál te apartamos?",
+        services: [
+          { name: "Corte + Barba Ritual", desc: "Corte a tijera o fade + toalla caliente", price: "$350 MXN", featured: true },
+          { name: "Corte Clásico / Fade", desc: "Asesoría de imagen, lavado y estilizado", price: "$220 MXN" },
+          { name: "Perfilado de Barba", desc: "Alineado con navaja y aceite esencial", price: "$160 MXN" }
+        ],
+        schedule: [
+          { day: "Lunes a Viernes", hours: "10:00 AM – 8:30 PM", today: true },
+          { day: "Sábado", hours: "9:30 AM – 7:00 PM", today: false },
+          { day: "Domingo", hours: "Cerrado", today: false }
+        ]
+      },
+      {
+        id: "cafetarasco",
+        name: "Café Tarasco",
+        category: "Cafetería & Panadería · Morelia, Mich.",
+        address: "Portal Hidalgo #214 · Centro Histórico",
+        igHandle: "@cafetarasco.mlm",
+        igPosts: "94",
+        igFollowers: "1,850",
+        igFollowing: "210",
+        igBio1: "Café de especialidad y pan artesanal ☕🥐",
+        igBio2: "Desayunos todo el día · Terraza en el Centro Histórico",
+        fbSub: "Cafetería · Centro Histórico, Morelia",
+        fbPost: "Escanea nuestra placa en tu mesa para ver el menú completo, conectarte al Wi-Fi en un toque y dejarnos tu calificación en Google.",
+        fbLikes: 89,
+        headerBg: "linear-gradient(145deg, #1B110B 0%, #341F14 58%, #4A2C1C 100%)",
+        glowColor: "rgba(217, 119, 6, 0.34)",
+        dotColor: "#F59E0B",
+        canvasBg: "#FAF7F2",
+        primaryDark: "#21150E",
+        accentColor: "#B45309",
+        accentGradient: "linear-gradient(135deg, #92400E 0%, #D97706 100%)",
+        tintBg: "#FEF3C7",
+        avatarBg: "#21150E",
+        starIconColor: "#F59E0B",
+        logoSvg: `
+          <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="21" stroke="#D97706" stroke-width="1.5" stroke-opacity="0.75"/>
+            <path d="M19 14C19 12.5 21 12.5 21 11M24 14C24 12.5 26 12.5 26 11M29 14C29 12.5 31 12.5 31 11" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M15 18H31V25C31 29.4 27.4 33 23 33C18.6 33 15 29.4 15 25V18Z" fill="#FAF7F2"/>
+            <path d="M31 20H33.5C35.2 20 36.5 21.3 36.5 23C36.5 24.7 35.2 26 33.5 26H31" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="19" y="35.5" width="10" height="1.6" rx="0.8" fill="#D97706"/>
+          </svg>`,
+        primaryActionLabel: "Pedidos",
+        servicesTitle: "Menú digital",
+        sheetHeading: "Menú Café Tarasco",
+        sheetSub: "Pan recién horneado · Café de altura",
+        wifiSsid: "CafeTarasco_Clientes",
+        wifiPass: "Tarasco5G",
+        reviewDefault: "El mejor latte y rol de canela del Centro de Morelia, excelente ambiente para trabajar.",
+        reviewTags: ["Café delicioso.", "Buen Wi-Fi.", "Excelente servicio."],
+        waGreeting: "¡Hola! ☕ Bienvenido a <strong>Café Tarasco</strong>. Pide para llevar o reserva mesa desde aquí.",
+        waChips: [
+          { label: "Pedir para llevar", msg: "Hola Café Tarasco, quiero hacer un pedido para pasar a recoger." },
+          { label: "Reservar mesa", msg: "Hola, ¿tienen mesa disponible para 4 personas?" }
+        ],
+        waAutoReply: "¡Con gusto! ☕ En 15 minutos queda listo tu pedido en barra. ¿A nombre de quién lo anotamos?",
+        services: [
+          { name: "Chilaquiles Tarascos", desc: "Salsa roja tatemada, pollo y queso cotija", price: "$125 MXN", featured: true },
+          { name: "Latte Vainilla de Papantla", desc: "Espresso doble con leche vaporizada", price: "$68 MXN" },
+          { name: "Rol de Canela Glaseado", desc: "Horneado cada mañana en casa", price: "$55 MXN" }
+        ],
+        schedule: [
+          { day: "Lunes a Sábado", hours: "8:00 AM – 10:00 PM", today: true },
+          { day: "Domingo", hours: "8:30 AM – 8:00 PM", today: false }
+        ]
+      },
+      {
+        id: "clinicaaura",
+        name: "Clínica Dental Aura",
+        category: "Odontología & Estética · Morelia, Mich.",
+        address: "Av. Enrique Ramírez #510 · Las Américas",
+        igHandle: "@clinica.aura.morelia",
+        igPosts: "64",
+        igFollowers: "1,320",
+        igFollowing: "140",
+        igBio1: "Odontología digital y diseño de sonrisa 🦷✨",
+        igBio2: "Valoración sin dolor · Estacionamiento privado",
+        fbSub: "Consultorio Dental · Las Américas, Morelia",
+        fbPost: "Agenda tu valoración dental por WhatsApp en un toque. Atención personalizada y tecnología de vanguardia en Morelia.",
+        fbLikes: 76,
+        headerBg: "linear-gradient(145deg, #0B0F19 0%, #131B2E 58%, #1E293B 100%)",
+        glowColor: "rgba(59, 130, 246, 0.34)",
+        dotColor: "#3B82F6",
+        canvasBg: "#F6F8FB",
+        primaryDark: "#0B0F19",
+        accentColor: "#2563EB",
+        accentGradient: "linear-gradient(135deg, #2563EB 0%, #3B82F6 100%)",
+        tintBg: "#EFF6FF",
+        avatarBg: "#0B0F19",
+        starIconColor: "#3B82F6",
+        logoSvg: `
+          <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="21" stroke="#3B82F6" stroke-width="1.5" stroke-opacity="0.75"/>
+            <path d="M24 12L26.2 17.8L32 20L26.2 22.2L24 28L21.8 22.2L16 20L21.8 17.8L24 12Z" fill="#F8FAFC"/>
+            <path d="M32.5 27L33.6 29.9L36.5 31L33.6 32.1L32.5 35L31.4 32.1L28.5 31L31.4 29.9L32.5 27Z" fill="#3B82F6"/>
+            <rect x="19" y="34.5" width="10" height="1.6" rx="0.8" fill="#3B82F6"/>
+          </svg>`,
+        primaryActionLabel: "Citas",
+        servicesTitle: "Tratamientos",
+        sheetHeading: "Tratamientos y Consulta",
+        sheetSub: "Previa cita · Zona Las Américas",
+        wifiSsid: "AuraDental_5G",
+        wifiPass: "Sonrisa2026",
+        reviewDefault: "Excelente trato de los doctores, instalaciones impecables y cero dolor en mi limpieza.",
+        reviewTags: ["Muy profesionales.", "Instalaciones limpias.", "Sin dolor."],
+        waGreeting: "¡Hola! 🦷 Bienvenido a <strong>Clínica Dental Aura</strong>. Selecciona el motivo de tu consulta para agendar.",
+        waChips: [
+          { label: "Valoración + Limpieza ($550)", msg: "Hola, me gustaría agendar una cita de valoración y limpieza dental." },
+          { label: "Blanqueamiento LED", msg: "Hola, quisiera información sobre el blanqueamiento dental." }
+        ],
+        waAutoReply: "¡Con gusto! 🦷 Tenemos disponibilidad mañana a las <strong>11:00 AM</strong> y <strong>4:30 PM</strong>. ¿Cuál prefieres?",
+        services: [
+          { name: "Valoración + Limpieza Ultrasónica", desc: "Diagnóstico con cámara intraoral y profilaxis", price: "$550 MXN", featured: true },
+          { name: "Blanqueamiento Clínico LED", desc: "Aclaramiento en 1 sesión sin sensibilidad", price: "$1,800 MXN" },
+          { name: "Alineadores Invisibles", desc: "Ortodoncia estética digital a medida", price: "Cotizar" }
+        ],
+        schedule: [
+          { day: "Lunes a Viernes", hours: "9:00 AM – 7:00 PM", today: true },
+          { day: "Sábado", hours: "9:00 AM – 2:00 PM", today: false },
+          { day: "Domingo", hours: "Cerrado", today: false }
+        ]
+      },
+      {
+        id: "elanstudio",
+        name: "Élan Beauty Studio",
+        category: "Nails, Lashes & Brow Bar · Morelia",
+        address: "Blvd. García de León #890 · Chapultepec Sur",
+        igHandle: "@elan.studio.mlm",
+        igPosts: "215",
+        igFollowers: "3,640",
+        igFollowing: "310",
+        igBio1: "Diseño de mirada, gel estructural y spa de manos ✨",
+        igBio2: "Citas personalizadas · Atención con bebida de bienvenida",
+        fbSub: "Salón de Belleza · Chapultepec Sur, Morelia",
+        fbPost: "Reserva tu cita de uñas o extensiones de pestañas en un toque y acumula puntos en cada visita.",
+        fbLikes: 156,
+        headerBg: "linear-gradient(145deg, #161316 0%, #272026 58%, #362C34 100%)",
+        glowColor: "rgba(225, 29, 72, 0.30)",
+        dotColor: "#F43F5E",
+        canvasBg: "#FAF7F8",
+        primaryDark: "#191518",
+        accentColor: "#BE185D",
+        accentGradient: "linear-gradient(135deg, #9D174D 0%, #DB2777 100%)",
+        tintBg: "#FCE7F3",
+        avatarBg: "#191518",
+        starIconColor: "#F472B6",
+        logoSvg: `
+          <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="21" stroke="#F472B6" stroke-width="1.5" stroke-opacity="0.75"/>
+            <path d="M17 15H31V18H20.5V22.5H29V25.5H20.5V30H31V33H17V15Z" fill="#FAF7F8"/>
+            <path d="M25.5 11.5L28 13.5H23L25.5 11.5Z" fill="#F472B6"/>
+            <rect x="20.5" y="35.5" width="7" height="1.6" rx="0.8" fill="#F472B6"/>
+          </svg>`,
+        primaryActionLabel: "Agendar",
+        servicesTitle: "Servicios y precios",
+        sheetHeading: "Servicios Élan Studio",
+        sheetSub: "Materiales hipoalergénicos · Garantía de 10 días",
+        wifiSsid: "ElanStudio_VIP",
+        wifiPass: "ElanBeauty26",
+        reviewDefault: "Me encantó mi set de gel y el diseño de ceja, súper delicadas y puntuales en su cita.",
+        reviewTags: ["Trabajo impecable.", "Súper puntuales.", "Me encantó el diseño."],
+        waGreeting: "¡Hola hermosa! ✨ Bienvenida a <strong>Élan Beauty Studio</strong>. Elige tu servicio para revisar disponibilidad.",
+        waChips: [
+          { label: "Gel Estructural ($380)", msg: "Hola Élan Studio, quiero agendar cita para Gel Estructural ($380)." },
+          { label: "Lash Lifting + Ceja ($490)", msg: "Hola, me interesa el paquete de Lash Lifting + Diseño de Ceja." }
+        ],
+        waAutoReply: "¡Qué gusto saludarte! ✨ Tenemos espacio disponible mañana a las <strong>12:00 PM</strong> y <strong>4:00 PM</strong>. ¿Te aparto alguno?",
+        services: [
+          { name: "Gel Estructural + Diseño Minimal", desc: "Nivelación con base rubber y esmaltado", price: "$380 MXN", featured: true },
+          { name: "Lash Lifting + Laminado de Ceja", desc: "Realce natural con keratina nutritiva", price: "$490 MXN" },
+          { name: "Pedicure Spa Detox", desc: "Exfoliación, hidratación profunda y gel", price: "$350 MXN" }
+        ],
+        schedule: [
+          { day: "Martes a Sábado", hours: "10:00 AM – 7:30 PM", today: true },
+          { day: "Lunes y Domingo", hours: "Cerrado", today: false }
+        ]
+      },
+      {
+        id: "apexdetail",
+        name: "Apex Detailing Studio",
+        category: "Estética Automotriz · Morelia, Mich.",
+        address: "Periférico Paseo de la República #3120",
+        igHandle: "@apex.detailing.mlm",
+        igPosts: "112",
+        igFollowers: "1,940",
+        igFollowing: "165",
+        igBio1: "Detallado automotriz, corrección de pintura y PPF 🚘",
+        igBio2: "Recubrimiento cerámico certificado · Sala de espera con Wi-Fi",
+        fbSub: "Estética Automotriz · Morelia, Michoacán",
+        fbPost: "Cotiza tu lavado detallado, pulido o recubrimiento cerámico por WhatsApp en segundos.",
+        fbLikes: 103,
+        headerBg: "linear-gradient(145deg, #0D0E11 0%, #1A1C23 58%, #272A34 100%)",
+        glowColor: "rgba(220, 38, 38, 0.34)",
+        dotColor: "#EF4444",
+        canvasBg: "#F6F7F9",
+        primaryDark: "#101216",
+        accentColor: "#DC2626",
+        accentGradient: "linear-gradient(135deg, #B91C1C 0%, #EF4444 100%)",
+        tintBg: "#FEE2E2",
+        avatarBg: "#101216",
+        starIconColor: "#EF4444",
+        logoSvg: `
+          <svg width="38" height="38" viewBox="0 0 48 48" fill="none">
+            <circle cx="24" cy="24" r="21" stroke="#EF4444" stroke-width="1.5" stroke-opacity="0.75"/>
+            <path d="M24 12L34 32H29.8L27.6 27.2H20.4L18.2 32H14L24 12ZM24 18.5L21.7 24H26.3L24 18.5Z" fill="#F8FAFC"/>
+            <rect x="19.5" y="35" width="9" height="1.8" rx="0.9" fill="#EF4444"/>
+          </svg>`,
+        primaryActionLabel: "Cotizar",
+        servicesTitle: "Paquetes auto",
+        sheetHeading: "Servicios de Detallado",
+        sheetSub: "Productos pH neutro · Atención con previa cita",
+        wifiSsid: "ApexDetailing_5G",
+        wifiPass: "ApexCeramic26",
+        reviewDefault: "Dejaron mi carro como salido de agencia, el acabado cerámico tiene un brillo brutal.",
+        reviewTags: ["Brillo impecable.", "Muy detallistas.", "Excelente trato."],
+        waGreeting: "¡Qué tal! 🚘 Bienvenido a <strong>Apex Detailing Studio</strong>. Selecciona un servicio para cotizar tu vehículo.",
+        waChips: [
+          { label: "Lavado Detallado + Cera ($450)", msg: "Hola Apex, quiero agendar Lavado Detallado + Sellador Cerámico." },
+          { label: "Pulido y Cerámico", msg: "Hola, me gustaría cotizar corrección de pintura y cerámico." }
+        ],
+        waAutoReply: "¡Recibido! 🚘 Mándanos modelo y año de tu auto y te confirmamos horario hoy mismo.",
+        services: [
+          { name: "Detallado Interior + Sellador", desc: "Limpieza profunda de vestiduras y protección UV", price: "$850 MXN", featured: true },
+          { name: "Lavado Premium + Cera Cerámica", desc: "Descontaminado suave y brillo hidrofóbico", price: "$450 MXN" },
+          { name: "Recubrimiento Cerámico 3 Años", desc: "Corrección de pintura en 2 pasos + protección", price: "Cotizar" }
+        ],
+        schedule: [
+          { day: "Lunes a Sábado", hours: "9:00 AM – 6:30 PM", today: true },
+          { day: "Domingo", hours: "Cerrado", today: false }
+        ]
+      }
+    ];
+
+    let activeIndex = 0;
+
+    // Genera el HTML completo de la pantalla Bento
+    function buildBentoScreenHTML(demo, interactive) {
+      const btnAttr = (type, target) => interactive ? `data-${type}="${target}"` : `data-launch-modal="true"`;
+
+      const servicesListHTML = demo.services.map((pkg) => `
+        <button
+          type="button"
+          data-sim-select-service="${pkg.name} (${pkg.price})"
+          class="w-full text-left block rounded-2xl p-3.5 transition-colors hover:opacity-95"
+          style="background:${demo.canvasBg};"
+        >
+          <div class="flex items-start justify-between gap-2.5">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <h5 class="text-xs font-bold" style="color:${demo.primaryDark};">${pkg.name}</h5>
+                ${pkg.featured ? `<span class="px-2 py-0.5 rounded-full text-white text-[9px] font-semibold" style="background:${demo.accentColor};">Más elegido</span>` : ""}
+              </div>
+              <p class="text-[11px] text-muted mt-0.5 leading-relaxed">${pkg.desc}</p>
+            </div>
+            <span class="shrink-0 text-[11px] font-bold bg-white px-2.5 py-1 rounded-full shadow-sm" style="color:${demo.accentColor};">
+              ${pkg.price}
+            </span>
+          </div>
+        </button>
+      `).join("");
+
+      const scheduleListHTML = demo.schedule.map((slot) => `
+        <li class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs" style="background:${slot.today ? demo.tintBg : demo.canvasBg}; color:${slot.today ? demo.primaryDark : '#64748B'}; font-weight:${slot.today ? '600' : '400'};">
+          <span class="flex items-center gap-2">
+            ${slot.today ? `<span class="w-2 h-2 rounded-full" style="background:${demo.accentColor};"></span>` : ""}
+            <span>${slot.day}${slot.today ? " (Hoy)" : ""}</span>
+          </span>
+          <span style="color:${slot.today ? demo.accentColor : 'inherit'}; font-weight:${slot.today ? '700' : '500'};">${slot.hours}</span>
+        </li>
+      `).join("");
+
+      const reviewTagsHTML = demo.reviewTags.map((tag) => `
+        <button type="button" class="sim-feedback-pill px-2.5 py-1 rounded-full text-[10px] font-medium bg-canvas text-obsidian transition-colors" data-phrase="${tag}">
+          + ${tag.replace('.', '')}
+        </button>
+      `).join("");
+
+      const waChipsHTML = demo.waChips.map((chip) => `
+        <button type="button" class="sim-wa-chip px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10px] font-semibold text-obsidian transition-colors" data-msg="${chip.msg}">
+          ${chip.label}
+        </button>
+      `).join("");
+
+      return `
+        <!-- Cabecera Superior Oscura con destello radial -->
+        <div class="absolute top-0 inset-x-0 h-[132px] pointer-events-none overflow-hidden" style="background: ${demo.headerBg};">
+          <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-[280px] h-[170px] rounded-full" style="background: radial-gradient(circle, ${demo.glowColor} 0%, rgba(11, 15, 25, 0) 72%);"></div>
+        </div>
+
+        <!-- PANTALLA PRINCIPAL: BENTO PROFILE -->
+        <div class="relative z-10 px-4 pt-[58px] pb-2 flex-1 flex flex-col justify-between overflow-y-auto no-scrollbar">
+
+          <div>
+            <!-- 1. TARJETA HERO FLOTANTE CON AVATAR SUPERPUESTO -->
+            <div class="bento-pop relative bg-white rounded-[22px] shadow-card px-4 pt-9 pb-3.5 text-center" style="animation-delay: 20ms;">
+              <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-[66px] h-[66px] rounded-full ring-[4px] shadow-md flex items-center justify-center overflow-hidden" style="background:${demo.avatarBg}; --tw-ring-color:${demo.canvasBg};">
+                ${demo.logoSvg}
+              </div>
+
+              <h3 class="text-[18px] font-bold leading-tight tracking-editorial truncate" style="color:${demo.primaryDark};">
+                ${demo.name}
+              </h3>
+              <p class="text-[11px] font-normal text-muted mt-0.5 truncate">
+                ${demo.category}
+              </p>
+
+              <div class="mt-3">
+                <button
+                  type="button"
+                  ${btnAttr("open-view", "sim-view-reviews")}
+                  class="group relative overflow-hidden w-full min-h-[40px] px-3.5 py-2 rounded-full text-white text-[12px] font-semibold shadow-pill flex items-center justify-center gap-2 active:scale-[0.97] transition-all duration-150"
+                  style="background:${demo.primaryDark};"
+                >
+                  <span class="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-transparent via-white/25 to-transparent animate-sheen"></span>
+                  <span style="color:${demo.starIconColor};">${ICONS.googleG}</span>
+                  <span>Déjanos una reseña</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. FILA DE 3 BOTONES CIRCULARES -->
+            <div class="bento-pop mt-4 px-2" style="animation-delay: 70ms;">
+              <div class="grid grid-cols-3 gap-3 text-center">
+                <button type="button" ${btnAttr("open-view", "sim-view-whatsapp")} class="group flex flex-col items-center gap-1 focus:outline-none">
+                  <div class="relative w-[46px] h-[46px] rounded-full text-white shadow-waGlow flex items-center justify-center group-hover:scale-105 group-active:scale-[0.93] transition-all duration-150" style="background:${demo.accentGradient};">
+                    ${ICONS.whatsapp}
+                  </div>
+                  <span class="text-[11px] font-semibold" style="color:${demo.primaryDark};">${demo.primaryActionLabel}</span>
+                </button>
+
+                <button type="button" ${btnAttr("open-view", "sim-view-instagram")} class="group flex flex-col items-center gap-1 focus:outline-none">
+                  <div class="w-[46px] h-[46px] rounded-full text-white shadow-card flex items-center justify-center group-hover:scale-105 group-active:scale-[0.93] transition-all duration-150" style="background:${demo.primaryDark};">
+                    ${ICONS.instagram}
+                  </div>
+                  <span class="text-[11px] font-medium" style="color:${demo.primaryDark};">Instagram</span>
+                </button>
+
+                <button type="button" ${btnAttr("open-view", "sim-view-facebook")} class="group flex flex-col items-center gap-1 focus:outline-none">
+                  <div class="w-[46px] h-[46px] rounded-full text-white shadow-card flex items-center justify-center group-hover:scale-105 group-active:scale-[0.93] transition-all duration-150" style="background:${demo.primaryDark};">
+                    ${ICONS.facebook}
+                  </div>
+                  <span class="text-[11px] font-medium" style="color:${demo.primaryDark};">Facebook</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. CUADRÍCULA BENTO 2x2 SIMÉTRICA -->
+            <div class="bento-pop mt-4 grid grid-cols-2 gap-2.5" style="animation-delay: 120ms;">
+              <button type="button" ${btnAttr("open-sheet", "sim-sheet-servicios")} class="text-left bg-white rounded-[18px] p-3 shadow-card hover:shadow-cardHover hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[92px]">
+                <div class="w-[30px] h-[30px] rounded-full flex items-center justify-center" style="background:${demo.tintBg}; color:${demo.accentColor};">
+                  ${ICONS.grid}
+                </div>
+                <div class="mt-2">
+                  <h4 class="text-[13px] font-semibold leading-snug" style="color:${demo.primaryDark};">Servicios</h4>
+                  <p class="text-[10.5px] text-muted mt-0.5 truncate">${demo.servicesTitle}</p>
+                </div>
+              </button>
+
+              <button type="button" ${btnAttr("open-sheet", "sim-sheet-wifi")} class="text-left bg-white rounded-[18px] p-3 shadow-card hover:shadow-cardHover hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[92px]">
+                <div class="w-[30px] h-[30px] rounded-full flex items-center justify-center" style="background:${demo.tintBg}; color:${demo.accentColor};">
+                  ${ICONS.wifi}
+                </div>
+                <div class="mt-2">
+                  <h4 class="text-[13px] font-semibold leading-snug" style="color:${demo.primaryDark};">Wi-Fi</h4>
+                  <p class="text-[10.5px] text-muted mt-0.5 truncate">Copiar clave</p>
+                </div>
+              </button>
+
+              <button type="button" ${btnAttr("open-view", "sim-view-maps")} class="text-left bg-white rounded-[18px] p-3 shadow-card hover:shadow-cardHover hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[92px]">
+                <div class="w-[30px] h-[30px] rounded-full flex items-center justify-center" style="background:${demo.tintBg}; color:${demo.accentColor};">
+                  ${ICONS.pin}
+                </div>
+                <div class="mt-2">
+                  <h4 class="text-[13px] font-semibold leading-snug" style="color:${demo.primaryDark};">Ubicación</h4>
+                  <p class="text-[10.5px] text-muted mt-0.5 truncate">Cómo llegar</p>
+                </div>
+              </button>
+
+              <button type="button" ${btnAttr("open-sheet", "sim-sheet-horarios")} class="text-left bg-white rounded-[18px] p-3 shadow-card hover:shadow-cardHover hover:-translate-y-0.5 active:scale-[0.97] transition-all duration-150 flex flex-col justify-between min-h-[92px]">
+                <div class="w-[30px] h-[30px] rounded-full flex items-center justify-center" style="background:${demo.tintBg}; color:${demo.accentColor};">
+                  ${ICONS.clock}
+                </div>
+                <div class="mt-2">
+                  <h4 class="text-[13px] font-semibold leading-snug" style="color:${demo.primaryDark};">Horarios</h4>
+                  <div class="flex items-center gap-1.5 mt-0.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
+                    <p class="text-[10.5px] text-muted truncate">Abierto hoy</p>
+                  </div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pie de página interior -->
+          <div class="pt-2 pb-0.5 text-center">
+            <p class="text-[10px] font-medium text-muted/80 tracking-wide truncate">
+              ${demo.name} · Morelia, Michoacán
+            </p>
+          </div>
+        </div>
+
+        ${interactive ? `
+          <!-- BACKDROP PARA BOTTOM SHEETS -->
+          <div id="sim-sheet-backdrop" class="absolute inset-0 z-40 bg-obsidian/45 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+          <!-- BOTTOM SHEET 1: SERVICIOS -->
+          <div id="sim-sheet-servicios" class="sim-bottom-sheet absolute inset-x-0 bottom-0 z-50 bg-white rounded-t-[24px] shadow-sheet px-4 pt-2.5 pb-6 translate-y-full transition-transform duration-300 ease-out">
+            <div class="w-9 h-1 rounded-full bg-slate-200 mx-auto mb-3"></div>
+            <div class="flex items-center justify-between pb-2.5">
+              <div>
+                <h4 class="text-sm font-bold text-obsidian">${demo.sheetHeading}</h4>
+                <p class="text-[11px] text-muted">${demo.sheetSub}</p>
+              </div>
+              <button type="button" class="sim-close-sheet w-7 h-7 rounded-full bg-canvas text-obsidian flex items-center justify-center text-xs font-bold">✕</button>
+            </div>
+            <div class="mt-1.5 max-h-[260px] overflow-y-auto no-scrollbar space-y-2">${servicesListHTML}</div>
+          </div>
+
+          <!-- BOTTOM SHEET 2: WI-FI -->
+          <div id="sim-sheet-wifi" class="sim-bottom-sheet absolute inset-x-0 bottom-0 z-50 bg-white rounded-t-[24px] shadow-sheet px-4 pt-2.5 pb-6 translate-y-full transition-transform duration-300 ease-out">
+            <div class="w-9 h-1 rounded-full bg-slate-200 mx-auto mb-3"></div>
+            <div class="flex items-center justify-between pb-3">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full flex items-center justify-center" style="background:${demo.tintBg}; color:${demo.accentColor};">${ICONS.wifi}</div>
+                <div>
+                  <h4 class="text-sm font-bold text-obsidian">Wi-Fi para Clientes</h4>
+                  <p class="text-[11px] text-muted">Copia la clave sin pedirla en mostrador</p>
+                </div>
+              </div>
+              <button type="button" class="sim-close-sheet w-7 h-7 rounded-full bg-canvas text-obsidian flex items-center justify-center text-xs font-bold">✕</button>
+            </div>
+            <div class="mt-1 rounded-2xl p-3.5 space-y-2.5" style="background:${demo.canvasBg};">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-muted font-medium">Red</span>
+                <span class="font-semibold text-obsidian">${demo.wifiSsid}</span>
+              </div>
+              <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-200/70">
+                <span class="text-muted font-medium">Contraseña</span>
+                <span class="font-mono text-xs font-semibold bg-white px-2.5 py-1 rounded-lg shadow-sm" style="color:${demo.accentColor};">${demo.wifiPass}</span>
+              </div>
+            </div>
+            <div class="mt-3.5">
+              <button id="sim-copy-wifi-btn" type="button" data-pass="${demo.wifiPass}" class="w-full min-h-[44px] rounded-full text-white text-xs font-semibold shadow-pill flex items-center justify-center gap-2 active:scale-[0.98] transition-all" style="background:${demo.primaryDark};">
+                <span>Copiar contraseña</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- BOTTOM SHEET 3: HORARIOS -->
+          <div id="sim-sheet-horarios" class="sim-bottom-sheet absolute inset-x-0 bottom-0 z-50 bg-white rounded-t-[24px] shadow-sheet px-4 pt-2.5 pb-6 translate-y-full transition-transform duration-300 ease-out">
+            <div class="w-9 h-1 rounded-full bg-slate-200 mx-auto mb-3"></div>
+            <div class="flex items-center justify-between pb-2.5">
+              <div>
+                <h4 class="text-sm font-bold text-obsidian">Horarios de Atención</h4>
+                <p class="text-[11px] text-emerald-600 font-semibold">Abierto ahora · Morelia, Mich.</p>
+              </div>
+              <button type="button" class="sim-close-sheet w-7 h-7 rounded-full bg-canvas text-obsidian flex items-center justify-center text-xs font-bold">✕</button>
+            </div>
+            <ul class="mt-1.5 space-y-1.5">${scheduleListHTML}</ul>
+          </div>
+
+          <!-- SUB-PÁGINA 1: GOOGLE RESEÑAS -->
+          <div id="sim-view-reviews" class="sim-subpage absolute inset-0 z-30 bg-canvas text-obsidian flex flex-col translate-x-full opacity-0 pointer-events-none">
+            <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-3.5 h-12 flex items-center justify-between">
+              <button type="button" class="sim-close-view min-h-[34px] px-2 -ml-1.5 rounded-xl inline-flex items-center gap-1 text-xs font-semibold" style="color:${demo.accentColor};">← Volver al perfil</button>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background:${demo.tintBg}; color:${demo.accentColor};">Google Reseñas</span>
+            </div>
+            <div class="flex-1 overflow-y-auto no-scrollbar p-3.5 flex flex-col justify-between">
+              <div id="sim-rev-form" class="space-y-3">
+                <div class="bg-white rounded-2xl p-4 shadow-card">
+                  <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-full bg-canvas flex items-center justify-center shrink-0">${ICONS.googleColor}</div>
+                    <div>
+                      <h4 class="text-sm font-bold text-obsidian leading-tight">${demo.name}</h4>
+                      <p class="text-[11px] text-muted mt-0.5">Comparte tu opinión en Google Maps</p>
+                    </div>
+                  </div>
+                  <div class="mt-3.5 text-center py-2.5 rounded-xl bg-canvas">
+                    <div id="sim-star-picker" class="inline-flex items-center gap-1">
+                      ${[1,2,3,4,5].map(n => `<button type="button" data-star="${n}" class="sim-star-btn p-0.5 text-amber-400 transition-transform active:scale-90">${ICONS.star}</button>`).join("")}
+                    </div>
+                    <p id="sim-star-label" class="text-[11px] font-semibold text-amber-600 mt-0.5">Excelente · 5.0</p>
+                  </div>
+                  <div class="mt-3">
+                    <p class="text-[10px] font-medium text-muted mb-1.5">Etiquetas rápidas:</p>
+                    <div class="flex flex-wrap gap-1">${reviewTagsHTML}</div>
+                  </div>
+                  <div class="mt-3">
+                    <textarea id="sim-rev-textarea" rows="2" class="w-full rounded-xl border border-slate-200 bg-canvas focus:bg-white focus:outline-none p-2.5 text-xs text-obsidian leading-relaxed resize-none">${demo.reviewDefault}</textarea>
+                  </div>
+                </div>
+                <button id="sim-pub-review-btn" type="button" class="w-full min-h-[42px] rounded-full text-white text-xs font-semibold shadow-md active:scale-[0.98] transition-all" style="background:${demo.accentColor};">
+                  Publicar reseña
+                </button>
+              </div>
+              <div id="sim-rev-success" class="hidden my-auto py-4 text-center space-y-3">
+                <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">${ICONS.check}</div>
+                <h4 class="text-base font-bold text-obsidian">¡Gracias por tu reseña!</h4>
+                <p id="sim-rev-sub" class="text-[11px] text-inkSoft">Tu reseña de 5★ ya es visible en Google Maps.</p>
+                <div class="bg-white rounded-2xl p-3 text-left shadow-card">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold text-obsidian">Cliente Verificado · Morelia</span>
+                    <span id="sim-rev-stars-out" class="text-[11px] font-bold text-amber-500">★★★★★</span>
+                  </div>
+                  <p id="sim-rev-text-out" class="text-[11px] text-inkSoft mt-1.5 leading-relaxed"></p>
+                </div>
+                <button type="button" class="sim-close-view w-full min-h-[40px] rounded-full text-white text-xs font-semibold" style="background:${demo.primaryDark};">Volver al perfil</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-PÁGINA 2: GOOGLE MAPS -->
+          <div id="sim-view-maps" class="sim-subpage absolute inset-0 z-30 bg-[#E6ECF4] text-obsidian flex flex-col translate-x-full opacity-0 pointer-events-none">
+            <div class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-3 h-12 flex items-center justify-between gap-2">
+              <button type="button" class="sim-close-view min-h-[34px] px-1.5 -ml-1 rounded-xl inline-flex items-center text-xs font-semibold" style="color:${demo.accentColor};">← Volver</button>
+              <div class="flex-1 bg-canvas rounded-full px-2.5 py-1 flex items-center justify-between min-w-0">
+                <span class="text-[11px] font-bold text-obsidian truncate">${demo.name}</span>
+                <span class="text-[10px] font-medium text-muted shrink-0">Morelia</span>
+              </div>
+            </div>
+            <div class="relative flex-1 overflow-hidden bg-[#E5ECF4]">
+              <svg viewBox="0 0 430 470" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+                <rect width="430" height="470" fill="#E8EEF6" />
+                <path d="M250 175 L340 165 L350 235 L260 245 Z" fill="#CBEAD6" />
+                <path d="M45 290 L118 282 L128 345 L55 352 Z" fill="#CBEAD6" />
+                <rect x="35" y="50" width="95" height="65" rx="8" fill="#DCE5F0" />
+                <rect x="270" y="42" width="120" height="75" rx="8" fill="#DCE5F0" />
+                <rect x="150" y="265" width="105" height="80" rx="8" fill="#DCE5F0" />
+                <g stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none">
+                  <path d="M-10 135 L440 110" /><path d="M-10 255 L440 240" /><path d="M138 -10 L152 480" /><path d="M268 -10 L282 480" />
+                </g>
+                <g stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none">
+                  <path d="M-15 198 Q 210 184 445 168" /><path d="M210 -15 L222 485" />
+                </g>
+                <g id="sim-route-layer" class="opacity-0 transition-opacity duration-300">
+                  <path d="M90 335 L146 330 L142 191 L215 185 L214 140" stroke="${demo.accentColor}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" fill="none" class="animate-dashFlow" />
+                  <circle cx="90" cy="335" r="6" fill="${demo.accentColor}" stroke="#FFFFFF" stroke-width="2" />
+                </g>
+                <g transform="translate(214, 140)">
+                  <circle cx="0" cy="0" r="22" fill="${demo.accentColor}" fill-opacity="0.20" />
+                  <path d="M0 -34 C-11 -34 -20 -25 -20 -14 C-20 -1 0 14 0 14 C0 14 20 -1 20 -14 C20 -25 11 -34 0 -34 Z" fill="${demo.accentColor}" stroke="#FFFFFF" stroke-width="2.5" />
+                  <circle cx="0" cy="-15" r="6" fill="#FFFFFF" />
+                </g>
+              </svg>
+            </div>
+            <div class="relative z-20 -mt-4 bg-white rounded-t-[22px] px-4 pt-2.5 pb-4 shadow-lg">
+              <div class="w-9 h-1 rounded-full bg-slate-200 mx-auto mb-2.5"></div>
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="text-sm font-bold text-obsidian">${demo.name}</h4>
+                  <p class="text-[11px] text-muted mt-0.5">${demo.address}</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-semibold">Abierto</span>
+              </div>
+              <div id="sim-eta-banner" class="hidden mt-2.5 rounded-xl px-3 py-2 text-[11px]" style="background:${demo.tintBg};">
+                <p class="font-bold" style="color:${demo.accentColor};">9 min · Ruta trazada en Morelia</p>
+                <p class="text-inkSoft mt-0.5">${demo.address}</p>
+              </div>
+              <div class="mt-3">
+                <button id="sim-route-btn" type="button" class="w-full min-h-[38px] rounded-full text-white text-xs font-semibold shadow-sm" style="background:${demo.accentColor};">
+                  Cómo llegar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-PÁGINA 3: WHATSAPP CHAT -->
+          <div id="sim-view-whatsapp" class="sim-subpage absolute inset-0 z-30 bg-[#EFEAE2] text-obsidian flex flex-col translate-x-full opacity-0 pointer-events-none">
+            <div class="sticky top-0 z-10 text-white px-3 h-14 flex items-center justify-between gap-2 shadow-sm" style="background:${demo.primaryDark};">
+              <div class="flex items-center gap-2 min-w-0">
+                <button type="button" class="sim-close-view min-h-[34px] px-1.5 -ml-1 rounded-xl inline-flex items-center text-xs font-semibold text-white/90">← Volver</button>
+                <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 overflow-hidden" style="background:${demo.avatarBg};">
+                  ${demo.logoSvg}
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-white truncate">${demo.name}</p>
+                  <p class="text-[10px] text-emerald-400 truncate">en línea · Morelia</p>
+                </div>
+              </div>
+            </div>
+            <div id="sim-wa-stream" class="flex-1 overflow-y-auto no-scrollbar p-3.5 space-y-2.5">
+              <div class="bg-white rounded-2xl rounded-tl-none px-3.5 py-2.5 text-xs text-obsidian shadow-sm max-w-[88%] leading-relaxed">
+                <p>${demo.waGreeting}</p>
+                <span class="block text-right text-[9px] text-muted mt-1">Ahora</span>
+              </div>
+            </div>
+            <div class="bg-canvas border-t border-slate-200/90 p-3 space-y-2">
+              <div class="flex flex-wrap gap-1">${waChipsHTML}</div>
+              <div class="flex items-center gap-1.5">
+                <input id="sim-wa-input" type="text" value="${demo.waChips[0].msg}" class="flex-1 bg-white rounded-full border border-slate-200 px-3 py-1.5 text-[11px] text-obsidian focus:outline-none" />
+                <button id="sim-wa-send" type="button" class="min-h-[34px] px-3 rounded-full text-white text-[11px] font-semibold shrink-0" style="background:${demo.primaryDark};">Enviar</button>
+              </div>
+              <a href="https://wa.me/524434796559?text=Hola%20Go-Vex%20Morelia%2C%20prob%C3%A9%20el%20Showroom%20y%20quiero%20una%20placa%20y%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener noreferrer" class="w-full min-h-[38px] rounded-full text-white text-xs font-semibold flex items-center justify-center shadow-sm" style="background:${demo.accentGradient};">
+                Quiero uno así para mi negocio ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- SUB-PÁGINA 4: INSTAGRAM -->
+          <div id="sim-view-instagram" class="sim-subpage absolute inset-0 z-30 bg-white text-obsidian flex flex-col translate-x-full opacity-0 pointer-events-none">
+            <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-3.5 h-12 flex items-center justify-between">
+              <button type="button" class="sim-close-view min-h-[34px] px-1.5 -ml-1 rounded-xl inline-flex items-center text-xs font-semibold" style="color:${demo.accentColor};">← Volver</button>
+              <span class="text-xs font-bold text-obsidian">${demo.igHandle}</span>
+              <span class="px-2 py-0.5 rounded-full bg-canvas text-muted text-[10px] font-medium">Instagram</span>
+            </div>
+            <div class="flex-1 overflow-y-auto no-scrollbar p-3.5 space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="w-[62px] h-[62px] rounded-full p-[2px] bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 shrink-0">
+                  <div class="w-full h-full rounded-full flex items-center justify-center overflow-hidden" style="background:${demo.avatarBg};">${demo.logoSvg}</div>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 flex-1 text-center">
+                  <div><p class="text-xs font-bold text-obsidian">${demo.igPosts}</p><p class="text-[10px] text-muted">Posts</p></div>
+                  <div><p id="sim-ig-count" class="text-xs font-bold text-obsidian">${demo.igFollowers}</p><p class="text-[10px] text-muted">Seguidores</p></div>
+                  <div><p class="text-xs font-bold text-obsidian">${demo.igFollowing}</p><p class="text-[10px] text-muted">Seguidos</p></div>
+                </div>
+              </div>
+              <div class="text-[11px] leading-relaxed space-y-0.5">
+                <p class="font-bold text-obsidian text-xs">${demo.name}</p>
+                <p class="text-obsidian">${demo.igBio1}</p>
+                <p class="text-inkSoft">${demo.igBio2}</p>
+                <p class="text-inkSoft">📍 ${demo.address}</p>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="sim-ig-follow" type="button" class="min-h-[36px] rounded-xl text-white text-[11px] font-semibold" style="background:${demo.accentColor};">Seguir</button>
+                <button type="button" data-open-view="sim-view-whatsapp" class="min-h-[36px] rounded-xl bg-canvas text-obsidian text-[11px] font-semibold">Mensaje</button>
+              </div>
+              <div class="pt-2 border-t border-slate-100 grid grid-cols-3 gap-1.5">
+                <div class="aspect-square rounded-xl text-white p-2 flex flex-col justify-between" style="background:${demo.primaryDark};"><span class="w-1.5 h-1.5 rounded-full" style="background:${demo.accentColor};"></span><p class="text-[10px] font-bold leading-tight">${demo.services[0].name}</p></div>
+                <div class="aspect-square rounded-xl p-2 flex flex-col justify-between" style="background:${demo.tintBg};"><span class="text-[10px] font-bold text-amber-500">★★★★★</span><p class="text-[10px] font-bold leading-tight text-obsidian">4.9★ en Google Maps</p></div>
+                <div class="aspect-square rounded-xl bg-slateDark text-white p-2 flex flex-col justify-between"><span class="text-[9px] font-mono">1 TOQUE</span><p class="text-[10px] font-bold leading-tight">Wi-Fi Gratis</p></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUB-PÁGINA 5: FACEBOOK -->
+          <div id="sim-view-facebook" class="sim-subpage absolute inset-0 z-30 bg-canvas text-obsidian flex flex-col translate-x-full opacity-0 pointer-events-none">
+            <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-3.5 h-12 flex items-center justify-between">
+              <button type="button" class="sim-close-view min-h-[34px] px-1.5 -ml-1 rounded-xl inline-flex items-center text-xs font-semibold" style="color:${demo.accentColor};">← Volver</button>
+              <span class="text-xs font-bold text-obsidian">Facebook</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold" style="background:${demo.tintBg}; color:${demo.accentColor};">Oficial</span>
+            </div>
+            <div class="flex-1 overflow-y-auto no-scrollbar pb-4">
+              <div class="h-24 w-full flex items-center justify-center" style="background:${demo.headerBg};">
+                <span class="text-white/90 font-bold tracking-[0.2em] text-[11px] uppercase">${demo.name}</span>
+              </div>
+              <div class="bg-white px-3.5 pb-3.5">
+                <div class="relative -mt-8 mb-2 w-[60px] h-[60px] rounded-full p-1 shadow-md flex items-center justify-center overflow-hidden" style="background:${demo.avatarBg};">
+                  ${demo.logoSvg}
+                </div>
+                <h4 class="text-base font-bold text-obsidian">${demo.name}</h4>
+                <p class="text-[11px] text-muted mt-0.5">${demo.fbSub}</p>
+                <div class="mt-3 grid grid-cols-2 gap-2">
+                  <button id="sim-fb-follow" type="button" class="min-h-[36px] rounded-xl text-white text-[11px] font-semibold" style="background:${demo.accentColor};">Seguir página</button>
+                  <button type="button" data-open-view="sim-view-whatsapp" class="min-h-[36px] rounded-xl bg-canvas text-obsidian text-[11px] font-semibold">WhatsApp</button>
+                </div>
+              </div>
+              <div class="m-3.5 bg-white rounded-2xl p-3.5 shadow-card space-y-2.5">
+                <p class="text-xs font-bold text-obsidian">${demo.name}</p>
+                <p class="text-[11px] text-inkSoft leading-relaxed">${demo.fbPost}</p>
+                <div class="pt-1.5 border-t border-slate-100 flex items-center justify-between">
+                  <button id="sim-fb-like" type="button" data-base="${demo.fbLikes}" class="min-h-[32px] px-2.5 rounded-lg bg-canvas text-[11px] font-semibold text-inkSoft">
+                    👍 Me gusta · <span id="sim-fb-like-num">${demo.fbLikes}</span>
+                  </button>
+                  <span class="text-[10px] text-muted">14 comentarios</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        ` : ""}
+      `;
+    }
+
+    // =====================================================================
+    // EFECTO BLUR-DISSOLVE PREMIUM PARA CAMBIAR ENTRE DEMOS
+    // =====================================================================
+    function blurDissolveSwap(screenEl, renderCallback, metaEl = null) {
+      screenEl.style.opacity = "0";
+      screenEl.style.filter = "blur(8px)";
+      screenEl.style.transform = "scale(0.975)";
+      if (metaEl) metaEl.style.opacity = "0";
+
+      setTimeout(() => {
+        renderCallback();
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            screenEl.style.opacity = "1";
+            screenEl.style.filter = "blur(0px)";
+            screenEl.style.transform = "scale(1)";
+            if (metaEl) metaEl.style.opacity = "1";
+          });
+        });
+      }, 190);
+    }
+
+    // =====================================================================
+    // DETECTOR DE DESLIZAMIENTO TÁCTIL SIN ROTACIÓN (SOLO DESVANECIDO)
+    // =====================================================================
+    function attachSwipeGesture(element, { onSwipeLeft, onSwipeRight, onTap, canSwipe = () => true }) {
+      let startX = 0;
+      let startY = 0;
+      let currentX = 0;
+      let isHorizontal = null;
+      let didDrag = false;
+
+      element.addEventListener("touchstart", (e) => {
+        if (!canSwipe() || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        currentX = startX;
+        isHorizontal = null;
+        didDrag = false;
+        element.style.transition = "none";
+      }, { passive: true });
+
+      element.addEventListener("touchmove", (e) => {
+        if (!canSwipe() || e.touches.length !== 1) return;
+        currentX = e.touches[0].clientX;
+        const currentY = e.touches[0].clientY;
+        const dx = currentX - startX;
+        const dy = currentY - startY;
+
+        if (isHorizontal === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+          isHorizontal = Math.abs(dx) > Math.abs(dy);
+        }
+
+        if (isHorizontal) {
+          if (e.cancelable) e.preventDefault();
+          didDrag = true;
+          // Desvanecido y desenfoque progresivo sutil al mover el dedo (sin girar ni arrastrar)
+          const progress = Math.min(Math.abs(dx) / 150, 1);
+          element.style.opacity = String(1 - progress * 0.48);
+          element.style.filter = `blur(${(progress * 4.5).toFixed(1)}px)`;
+          element.style.transform = `scale(${(1 - progress * 0.015).toFixed(4)})`;
+        }
+      }, { passive: false });
+
+      element.addEventListener("touchend", () => {
+        element.style.transition = "";
+        if (isHorizontal && didDrag) {
+          const dx = currentX - startX;
+          if (dx < -40) {
+            onSwipeLeft();
+          } else if (dx > 40) {
+            onSwipeRight();
+          } else {
+            // Regresa nítido si no completó el gesto
+            element.style.opacity = "1";
+            element.style.filter = "blur(0px)";
+            element.style.transform = "scale(1)";
+          }
+        } else {
+          element.style.opacity = "1";
+          element.style.filter = "blur(0px)";
+          element.style.transform = "scale(1)";
+        }
+        setTimeout(() => {
+          didDrag = false;
+          isHorizontal = null;
+        }, 40);
+      });
+
+      if (onTap) {
+        element.addEventListener("click", (e) => {
+          if (didDrag) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          onTap(e);
+        });
+      }
+    }
+
+    // Elementos del Carrusel Principal
+    const previewScreen = document.getElementById("preview-card-screen");
+    const dotsContainer = document.getElementById("carousel-dots");
+    const metaContainer = document.getElementById("active-demo-meta");
+    const titleEl = document.getElementById("active-demo-title");
+    const categoryEl = document.getElementById("active-demo-category");
+    const carouselPhoneFrame = document.getElementById("carousel-phone-frame");
+    const ambientGlow = document.getElementById("ambient-stage-glow");
+    const stageLiveDot = document.getElementById("stage-live-dot");
+    const stageCounterLabel = document.getElementById("stage-counter-label");
+
+    function updateDots(container, currentIdx, onSelect) {
+      container.innerHTML = DEMOS.map((d, idx) => `
+        <button
+          type="button"
+          data-dot-idx="${idx}"
+          aria-label="Ver ${d.name}"
+          class="h-2 rounded-full transition-all duration-300 ${idx === currentIdx ? "w-7 bg-electric" : "w-2 bg-slate-600 hover:bg-slate-400"}"
+        ></button>
+      `).join("");
+
+      container.querySelectorAll("[data-dot-idx]").forEach((dot) => {
+        dot.addEventListener("click", (e) => {
+          e.stopPropagation();
+          onSelect(parseInt(dot.getAttribute("data-dot-idx"), 10));
+        });
+      });
+    }
+
+    function renderCarousel(useTransition = false) {
+      const demo = DEMOS[activeIndex];
+
+      ambientGlow.style.background = `radial-gradient(circle, ${demo.glowColor} 0%, rgba(11, 15, 25, 0) 70%)`;
+      stageLiveDot.style.backgroundColor = demo.dotColor;
+      stageCounterLabel.textContent = `Ejemplo ${activeIndex + 1} de ${DEMOS.length} · Desliza o toca para probar`;
+
+      updateDots(dotsContainer, activeIndex, (newIdx) => {
+        if (newIdx !== activeIndex) {
+          activeIndex = newIdx;
+          renderCarousel(true);
+        }
+      });
+
+      const applyContent = () => {
+        titleEl.textContent = demo.name;
+        categoryEl.textContent = demo.category;
+        previewScreen.style.backgroundColor = demo.canvasBg;
+        previewScreen.innerHTML = buildBentoScreenHTML(demo, false);
+      };
+
+      if (useTransition) {
+        blurDissolveSwap(previewScreen, applyContent, metaContainer);
+      } else {
+        applyContent();
+        previewScreen.style.opacity = "1";
+        previewScreen.style.filter = "blur(0px)";
+        previewScreen.style.transform = "scale(1)";
+      }
+    }
+
+    function stepCarousel(dir) {
+      activeIndex = (activeIndex + dir + DEMOS.length) % DEMOS.length;
+      renderCarousel(true);
+    }
+
+    document.getElementById("prev-demo-btn").addEventListener("click", () => stepCarousel(-1));
+    document.getElementById("next-demo-btn").addEventListener("click", () => stepCarousel(1));
+    document.getElementById("mobile-prev-btn").addEventListener("click", () => stepCarousel(-1));
+    document.getElementById("mobile-next-btn").addEventListener("click", () => stepCarousel(1));
+
+    // Swipe táctil con desvanecido suave
+    attachSwipeGesture(previewScreen, {
+      onSwipeLeft: () => stepCarousel(1),
+      onSwipeRight: () => stepCarousel(-1),
+      onTap: () => openInteractiveDemo(DEMOS[activeIndex])
+    });
+
+    // Botón Simular Toque NFC en el carrusel
+    document.getElementById("carousel-sim-nfc-btn").addEventListener("click", () => {
+      carouselPhoneFrame.classList.add("ring-4", "ring-electric/65", "scale-[1.02]");
+      setTimeout(() => {
+        carouselPhoneFrame.classList.remove("ring-4", "ring-electric/65", "scale-[1.02]");
+        openInteractiveDemo(DEMOS[activeIndex]);
+      }, 260);
+    });
+
+    // =====================================================================
+    // MODAL INTERACTIVO CON FLECHAS Y BLUR-DISSOLVE
+    // =====================================================================
+    const demoModal = document.getElementById("demo-modal");
+    const modalStageWrapper = document.getElementById("modal-stage-wrapper");
+    const liveContainer = document.getElementById("live-bento-container");
+    const modalBadge = document.getElementById("modal-demo-badge");
+    const modalPhoneFrame = document.getElementById("modal-phone-frame");
+    const modalDots = document.getElementById("modal-dots");
+    let isModalOpen = false;
+    let hasActiveOverlay = false;
+
+    function mountInteractiveDemoContent(demo, useTransition = false) {
+      hasActiveOverlay = false;
+      modalBadge.textContent = `${activeIndex + 1} / ${DEMOS.length} · ${demo.name}`;
+
+      updateDots(modalDots, activeIndex, (newIdx) => {
+        if (newIdx !== activeIndex) {
+          activeIndex = newIdx;
+          renderCarousel(false);
+          mountInteractiveDemoContent(DEMOS[activeIndex], true);
+        }
+      });
+
+      const bindInteractiveHandlers = () => {
+        liveContainer.style.backgroundColor = demo.canvasBg;
+        liveContainer.innerHTML = buildBentoScreenHTML(demo, true);
+
+        const backdrop = document.getElementById("sim-sheet-backdrop");
+        const sheets = liveContainer.querySelectorAll(".sim-bottom-sheet");
+        const subpages = liveContainer.querySelectorAll(".sim-subpage");
+
+        function openSheet(id) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          hasActiveOverlay = true;
+          backdrop.classList.remove("opacity-0", "pointer-events-none");
+          el.classList.remove("translate-y-full");
+        }
+
+        function closeSheets() {
+          hasActiveOverlay = false;
+          backdrop.classList.add("opacity-0", "pointer-events-none");
+          sheets.forEach((s) => s.classList.add("translate-y-full"));
+        }
+
+        function openSubpage(id) {
+          closeSheets();
+          hasActiveOverlay = true;
+          subpages.forEach((v) => {
+            if (v.id !== id) {
+              v.classList.add("translate-x-full", "opacity-0", "pointer-events-none");
+            }
+          });
+          const target = document.getElementById(id);
+          if (target) target.classList.remove("translate-x-full", "opacity-0", "pointer-events-none");
+        }
+
+        function closeSubpages() {
+          hasActiveOverlay = false;
+          subpages.forEach((v) => v.classList.add("translate-x-full", "opacity-0", "pointer-events-none"));
+        }
+
+        liveContainer.querySelectorAll("[data-open-sheet]").forEach((b) => {
+          b.addEventListener("click", () => openSheet(b.getAttribute("data-open-sheet")));
+        });
+        liveContainer.querySelectorAll(".sim-close-sheet").forEach((b) => {
+          b.addEventListener("click", closeSheets);
+        });
+        backdrop.addEventListener("click", closeSheets);
+
+        liveContainer.querySelectorAll("[data-open-view]").forEach((b) => {
+          b.addEventListener("click", () => openSubpage(b.getAttribute("data-open-view")));
+        });
+        liveContainer.querySelectorAll(".sim-close-view").forEach((b) => {
+          b.addEventListener("click", closeSubpages);
+        });
+
+        // Seleccionar servicio -> abre WhatsApp simulado
+        liveContainer.querySelectorAll("[data-sim-select-service]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const svc = btn.getAttribute("data-sim-select-service");
+            const waInput = document.getElementById("sim-wa-input");
+            if (waInput) waInput.value = `Hola ${demo.name}, me interesa: ${svc}.`;
+            openSubpage("sim-view-whatsapp");
+          });
+        });
+
+        // Copiar Wi-Fi en 1 toque
+        const copyWifiBtn = document.getElementById("sim-copy-wifi-btn");
+        copyWifiBtn.addEventListener("click", () => {
+          const temp = document.createElement("textarea");
+          temp.value = copyWifiBtn.getAttribute("data-pass");
+          temp.style.position = "fixed";
+          temp.style.opacity = "0";
+          document.body.appendChild(temp);
+          temp.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(temp);
+
+          copyWifiBtn.style.background = "#059669";
+          copyWifiBtn.innerHTML = `<span>¡Contraseña copiada! ✓</span>`;
+          setTimeout(() => {
+            copyWifiBtn.style.background = demo.primaryDark;
+            copyWifiBtn.innerHTML = `<span>Copiar contraseña</span>`;
+          }, 2200);
+        });
+
+        // Estrellas Google Reseñas
+        let currentStars = 5;
+        const starLabels = { 1: "Malo · 1.0", 2: "Regular · 2.0", 3: "Bueno · 3.0", 4: "Muy bueno · 4.0", 5: "Excelente · 5.0" };
+        const starBtns = liveContainer.querySelectorAll(".sim-star-btn");
+        const starLabel = document.getElementById("sim-star-label");
+
+        starBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentStars = parseInt(btn.getAttribute("data-star"), 10);
+            starBtns.forEach((s) => {
+              const val = parseInt(s.getAttribute("data-star"), 10);
+              s.classList.toggle("text-amber-400", val <= currentStars);
+              s.classList.toggle("text-slate-300", val > currentStars);
+            });
+            starLabel.textContent = starLabels[currentStars];
+          });
+        });
+
+        const revTextarea = document.getElementById("sim-rev-textarea");
+        liveContainer.querySelectorAll(".sim-feedback-pill").forEach((pill) => {
+          pill.addEventListener("click", () => {
+            const phrase = pill.getAttribute("data-phrase");
+            if (!revTextarea.value.includes(phrase)) {
+              revTextarea.value = `${revTextarea.value.trim()} ${phrase}`;
+            }
+            pill.style.background = demo.tintBg;
+            pill.style.color = demo.accentColor;
+          });
+        });
+
+        document.getElementById("sim-pub-review-btn").addEventListener("click", () => {
+          document.getElementById("sim-rev-sub").textContent = `Tu reseña de ${currentStars}★ ya es visible en Google Maps.`;
+          document.getElementById("sim-rev-stars-out").textContent = "★".repeat(currentStars) + "☆".repeat(5 - currentStars);
+          document.getElementById("sim-rev-text-out").textContent = revTextarea.value.trim();
+          document.getElementById("sim-rev-form").classList.add("hidden");
+          document.getElementById("sim-rev-success").classList.remove("hidden");
+        });
+
+        // Ruta Maps
+        let routeOn = false;
+        const routeBtn = document.getElementById("sim-route-btn");
+        routeBtn.addEventListener("click", () => {
+          routeOn = !routeOn;
+          document.getElementById("sim-route-layer").classList.toggle("opacity-0", !routeOn);
+          document.getElementById("sim-eta-banner").classList.toggle("hidden", !routeOn);
+          routeBtn.textContent = routeOn ? "Ocultar ruta" : "Cómo llegar";
+        });
+
+        // Chat WhatsApp simulado
+        const waStream = document.getElementById("sim-wa-stream");
+        const waInput = document.getElementById("sim-wa-input");
+
+        function sendSimWa(txt) {
+          const clean = txt.trim();
+          if (!clean) return;
+          const userMsg = document.createElement("div");
+          userMsg.className = "bg-[#D9FDD3] text-obsidian rounded-2xl rounded-tr-none px-3.5 py-2 text-[11.5px] shadow-sm max-w-[85%] ml-auto leading-relaxed";
+          userMsg.innerHTML = `<p>${clean}</p><span class="block text-right text-[9px] text-emerald-800/70 mt-0.5">✓✓ Ahora</span>`;
+          waStream.appendChild(userMsg);
+          waStream.scrollTop = waStream.scrollHeight;
+
+          setTimeout(() => {
+            const botMsg = document.createElement("div");
+            botMsg.className = "bg-white text-obsidian rounded-2xl rounded-tl-none px-3.5 py-2 text-[11.5px] shadow-sm max-w-[85%] leading-relaxed";
+            botMsg.innerHTML = `<p>${demo.waAutoReply}</p>`;
+            waStream.appendChild(botMsg);
+            waStream.scrollTop = waStream.scrollHeight;
+          }, 360);
+        }
+
+        liveContainer.querySelectorAll(".sim-wa-chip").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            const msg = chip.getAttribute("data-msg");
+            waInput.value = msg;
+            sendSimWa(msg);
+          });
+        });
+        document.getElementById("sim-wa-send").addEventListener("click", () => sendSimWa(waInput.value));
+
+        // Instagram & Facebook interactivos
+        let igFollowed = false;
+        const igFollowBtn = document.getElementById("sim-ig-follow");
+        igFollowBtn.addEventListener("click", () => {
+          igFollowed = !igFollowed;
+          igFollowBtn.textContent = igFollowed ? "Siguiendo ✓" : "Seguir";
+          igFollowBtn.style.background = igFollowed ? demo.primaryDark : demo.accentColor;
+        });
+
+        let fbFollowed = false;
+        const fbFollowBtn = document.getElementById("sim-fb-follow");
+        fbFollowBtn.addEventListener("click", () => {
+          fbFollowed = !fbFollowed;
+          fbFollowBtn.textContent = fbFollowed ? "Siguiendo ✓" : "Seguir página";
+          fbFollowBtn.style.background = fbFollowed ? demo.primaryDark : demo.accentColor;
+        });
+
+        let fbLiked = false;
+        const fbLikeBtn = document.getElementById("sim-fb-like");
+        fbLikeBtn.addEventListener("click", () => {
+          fbLiked = !fbLiked;
+          const base = parseInt(fbLikeBtn.getAttribute("data-base"), 10);
+          document.getElementById("sim-fb-like-num").textContent = fbLiked ? base + 1 : base;
+          fbLikeBtn.style.background = fbLiked ? demo.tintBg : "#F6F8FB";
+          fbLikeBtn.style.color = fbLiked ? demo.accentColor : "#475569";
+        });
+      };
+
+      if (useTransition) {
+        blurDissolveSwap(liveContainer, bindInteractiveHandlers);
+      } else {
+        liveContainer.style.opacity = "1";
+        liveContainer.style.filter = "blur(0px)";
+        liveContainer.style.transform = "scale(1)";
+        bindInteractiveHandlers();
+      }
+    }
+
+    function openInteractiveDemo(demo) {
+      mountInteractiveDemoContent(demo, false);
+      isModalOpen = true;
+      document.body.style.overflow = "hidden";
+
+      demoModal.classList.remove("pointer-events-none");
+      demoModal.setAttribute("aria-hidden", "false");
+
+      requestAnimationFrame(() => {
+        demoModal.classList.remove("opacity-0");
+        modalStageWrapper.classList.remove("opacity-0", "scale-[0.95]", "blur-[6px]");
+      });
+    }
+
+    function closeInteractiveDemo() {
+      isModalOpen = false;
+      document.body.style.overflow = "";
+
+      demoModal.classList.add("opacity-0", "pointer-events-none");
+      modalStageWrapper.classList.add("opacity-0", "scale-[0.95]", "blur-[6px]");
+      demoModal.setAttribute("aria-hidden", "true");
+    }
+
+    function stepModalDemo(dir) {
+      activeIndex = (activeIndex + dir + DEMOS.length) % DEMOS.length;
+      renderCarousel(false);
+      mountInteractiveDemoContent(DEMOS[activeIndex], true);
+    }
+
+    // Swipe táctil con desvanecido suave dentro del modal
+    attachSwipeGesture(liveContainer, {
+      onSwipeLeft: () => stepModalDemo(1),
+      onSwipeRight: () => stepModalDemo(-1),
+      canSwipe: () => isModalOpen && !hasActiveOverlay
+    });
+
+    document.getElementById("open-interactive-demo-btn").addEventListener("click", () => {
+      openInteractiveDemo(DEMOS[activeIndex]);
+    });
+
+    document.getElementById("modal-prev-btn").addEventListener("click", () => stepModalDemo(-1));
+    document.getElementById("modal-next-btn").addEventListener("click", () => stepModalDemo(1));
+    document.getElementById("modal-prev-btn-top").addEventListener("click", () => stepModalDemo(-1));
+    document.getElementById("modal-next-btn-top").addEventListener("click", () => stepModalDemo(1));
+
+    document.addEventListener("keydown", (e) => {
+      if (!isModalOpen) return;
+      if (e.key === "Escape") closeInteractiveDemo();
+      if (e.key === "ArrowLeft") stepModalDemo(-1);
+      if (e.key === "ArrowRight") stepModalDemo(1);
+    });
+
+    document.getElementById("modal-sim-nfc-btn").addEventListener("click", () => {
+      modalPhoneFrame.classList.add("ring-4", "ring-electric/65", "scale-[1.02]");
+      mountInteractiveDemoContent(DEMOS[activeIndex], true);
+      setTimeout(() => {
+        modalPhoneFrame.classList.remove("ring-4", "ring-electric/65", "scale-[1.02]");
+      }, 340);
+    });
+
+    document.getElementById("close-demo-modal-btn").addEventListener("click", closeInteractiveDemo);
+
+    demoModal.addEventListener("click", (e) => {
+      if (e.target === demoModal) {
+        closeInteractiveDemo();
+      }
+    });
+
+    // Acordeón FAQ
+    document.querySelectorAll(".faq-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        const content = item.querySelector(".faq-content");
+        const icon = item.querySelector(".faq-icon");
+        const isOpen = !content.classList.contains("hidden");
+
+        document.querySelectorAll(".faq-content").forEach((c) => c.classList.add("hidden"));
+        document.querySelectorAll(".faq-icon").forEach((i) => (i.textContent = "+"));
+
+        if (!isOpen) {
+          content.classList.remove("hidden");
+          icon.textContent = "−";
+        }
+      });
+    });
+
+    // Inicializar
+    renderCarousel(false);
+  </script>
+</body>
+</html>
