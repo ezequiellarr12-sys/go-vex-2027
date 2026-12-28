@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>RFI — Rehabilitación Física Integral | Biomecánica y Plantillas a Medida</title>
+  <meta name="description" content="Análisis biomecánico estático y dinámico de la pisada y plantillas ortopédicas personalizadas en Morelia, Michoacán y Guadalajara, Jalisco." />
+  <meta name="theme-color" content="#0B3C49" />
+  <link rel="canonical" href="https://go-vex.mx/RFI-demo/" />
+  <link rel="icon" type="image/webp" href="./assets/favicon.webp" />
+  <link rel="apple-touch-icon" href="./assets/favicon.webp" />
+
+  <!-- Open Graph / WhatsApp Preview (Dominio base https://go-vex.mx/) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="RFI — Rehabilitación Física Integral | Biomecánica y Plantillas a Medida" />
+  <meta property="og:description" content="Análisis biomecánico estático y dinámico de la pisada, plantillas ortopédicas personalizadas y portal privado de rutinas en Morelia y Guadalajara." />
+  <meta property="og:url" content="https://go-vex.mx/RFI-demo/" />
+  <meta property="og:image" content="https://go-vex.mx/RFI-demo/assets/hero-biomechanics.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RFI — Rehabilitación Física Integral" />
+  <meta name="twitter:description" content="Análisis biomecánico de la pisada y plantillas ortopédicas personalizadas en Morelia y Guadalajara." />
+  <meta name="twitter:image" content="https://go-vex.mx/RFI-demo/assets/hero-biomechanics.jpg" />
+
+  <!-- Tipografía Oficial del Manual de Marca RFI: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="is-preloading">
+
+  <!-- ===================================================================== -->
+  <!-- INTRO PANTALLA COMPLETA: LOGOTIPO OFICIAL RFI + SPLIT CURTAIN         -->
+  <!-- ===================================================================== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__curtain preloader__curtain--left"></div>
+    <div class="preloader__curtain preloader__curtain--right"></div>
+
+    <div class="preloader__stage">
+      <div class="preloader__kicker">BIOMECÁNICA CLÍNICA · MORELIA &amp; GUADALAJARA</div>
+      <div class="preloader__logo-wrap">
+        <img src="./assets/rfi-logo-white.webp" alt="RFI Rehabilitación Física Integral" class="preloader__logo" />
+      </div>
+      <div class="preloader__line">
+        <div class="preloader__line-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- NAVBAR PÍLDORA FLOTANTE (Firma Gen Studio · 3 zonas limpias)          -->
+  <!-- ===================================================================== -->
+  <header class="pill-nav-wrap">
+    <nav class="pill-nav" id="pill-nav" aria-label="Navegación principal">
+      <a href="./portal.html" class="pill-nav__cta pill-nav__cta--portal">Portal de Pacientes</a>
+
+      <a href="#inicio" class="pill-nav__brand" aria-label="Inicio RFI">
+        RFI <span class="pill-nav__brand-dot"></span> CLÍNICA
+      </a>
+
+      <button type="button" class="pill-nav__menu-btn" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-dropdown">
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Dropdown Editorial -->
+  <div class="nav-dropdown" id="nav-dropdown" aria-hidden="true">
+    <div class="nav-dropdown__group">
+      <div class="nav-dropdown__label">Pacientes</div>
+      <ul class="nav-dropdown__links">
+        <li><a href="#manifiesto" data-nav-link>Enfoque Clínico <span>01</span></a></li>
+        <li><a href="#analisis" data-nav-link>Análisis Estático y Dinámico <span>02</span></a></li>
+        <li><a href="#casos" data-nav-link>Indicaciones Clínicas <span>03</span></a></li>
+        <li><a href="#proceso" data-nav-link>Proceso Paso a Paso <span>04</span></a></li>
+        <li><a href="#plantillas" data-nav-link>Plantillas a Medida <span>05</span></a></li>
+        <li><a href="#resenas" data-nav-link>Resultados y Reseñas <span>06</span></a></li>
+      </ul>
+    </div>
+    <div class="nav-dropdown__group">
+      <div class="nav-dropdown__label">Portal, Médicos &amp; Sedes</div>
+      <ul class="nav-dropdown__links">
+        <li><a href="./portal.html" class="is-accent">Portal de Pacientes (Rutinas) <span>→</span></a></li>
+        <li><a href="#alianzas" data-nav-link>Alianzas Médicas (B2B) <span>→</span></a></li>
+        <li><a href="#sucursales" data-nav-link>Sucursales Morelia &amp; GDL <span>→</span></a></li>
+        <li><a href="https://rfi.reserve.innexa.com.mx/" target="_blank" rel="noopener noreferrer">Abrir Agenda en Línea <span>↗</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- =================================================================== -->
+    <!-- 1. HERO MONUMENTAL FULL-BLEED CON FOTOGRAFÍA EDITORIAL              -->
+    <!-- =================================================================== -->
+    <section class="hero-ed" id="inicio">
+      <div class="hero-ed__media" aria-hidden="true">
+        <img src="./assets/hero-biomechanics.jpg" alt="" class="hero-ed__img" id="hero-bg-img" />
+        <div class="hero-ed__scrim"></div>
+      </div>
+
+      <div class="wrap hero-ed__inner">
+        <span class="hero-ed__eyebrow" data-hero-anim>Rehabilitación Física Integral · Biomecánica</span>
+
+        <h1 class="hero-ed__title">
+          <span class="line-mask"><span class="line-inner">Tu pisada explica</span></span>
+          <span class="line-mask"><span class="line-inner is-teal">tu dolor. La precisión</span></span>
+          <span class="line-mask"><span class="line-inner">lo corrige.</span></span>
+        </h1>
+
+        <p class="hero-ed__sub" data-hero-anim>
+          Estudio biomecánico <strong>estático y dinámico</strong> de la pisada y fabricación de <strong>plantillas ortopédicas personalizadas</strong> en Morelia y Guadalajara.
+        </p>
+
+        <div class="hero-ed__actions" data-hero-anim>
+          <a href="https://rfi.reserve.innexa.com.mx/" target="_blank" rel="noopener noreferrer" class="btn-ed btn-ed--olive">
+            Agendar valoración
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a href="#alianzas" class="btn-ed btn-ed--outline-light">Soy médico aliado</a>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="hero-ed__footer" data-hero-anim>
+          <span>Análisis Estático y Dinámico</span>
+          <span>Morelia · Guadalajara</span>
+          <span>Órtesis Plantares a Medida</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOJA EDITORIAL QUE CUBRE Y OCULTA SUAVEMENTE EL HERO AL BAJAR -->
+    <div class="page-sheet" id="page-sheet">
+
+    <!-- =================================================================== -->
+    <!-- 2. MANIFIESTO EDITORIAL (Scroll-linked text reveal)                 -->
+    <!-- =================================================================== -->
+    <section class="manifesto" id="manifiesto">
+      <div class="wrap">
+        <span class="ed-kicker" data-fade>Por qué RFI</span>
+        <p class="manifesto__lead" id="manifesto-text">
+          Entender cómo te mueves cambia la forma de tratarte. <span class="highlight">Medimos tu pisada en reposo y en movimiento</span> para diseñar órtesis clínicas exactas para tu anatomía.
+        </p>
+        <p class="manifesto__meta" data-fade>
+          Evaluación objetiva · Mismo especialista en todo el proceso · Sin moldes genéricos
+        </p>
+      </div>
+    </section>
+
+    <!-- Marquee Editorial -->
+    <div class="marquee-band" aria-label="Áreas de atención biomecánica">
+      <div class="marquee-track">
+        <span class="marquee-item">Dolor de Rodilla</span>
+        <span class="marquee-item">Fascitis Plantar</span>
+        <span class="marquee-item">Estudio Estático</span>
+        <span class="marquee-item">Estudio Dinámico</span>
+        <span class="marquee-item">Corredores</span>
+        <span class="marquee-item">Dolor Lumbar</span>
+        <span class="marquee-item">Inestabilidad de Tobillo</span>
+        <span class="marquee-item">Desgaste de Calzado</span>
+        <span class="marquee-item">Dolor de Rodilla</span>
+        <span class="marquee-item">Fascitis Plantar</span>
+        <span class="marquee-item">Estudio Estático</span>
+        <span class="marquee-item">Estudio Dinámico</span>
+        <span class="marquee-item">Corredores</span>
+        <span class="marquee-item">Dolor Lumbar</span>
+        <span class="marquee-item">Inestabilidad de Tobillo</span>
+        <span class="marquee-item">Desgaste de Calzado</span>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- 3. ANÁLISIS ESTÁTICO Y DINÁMICO + VIDEO 01 (9:16 CON FOTO REAL)     -->
+    <!-- =================================================================== -->
+    <section class="section-ed" id="analisis">
+      <div class="wrap">
+        <div class="split-916">
+          <div data-fade>
+            <span class="ed-kicker">01 · Producto Estrella</span>
+            <h2 class="ed-heading-giant">Análisis Estático y Dinámico</h2>
+
+            <div class="ed-tabs" role="tablist" aria-label="Tipo de estudio">
+              <button type="button" class="ed-tab is-active" role="tab" aria-selected="true" data-tab="estatico">Estático</button>
+              <button type="button" class="ed-tab" role="tab" aria-selected="false" data-tab="dinamico">Dinámico</button>
+            </div>
+
+            <div class="ed-tab-panel is-active" id="panel-estatico" role="tabpanel">
+              <h3>Tu postura y distribución de cargas en reposo</h3>
+              <p>Medimos con precisión milimétrica cómo repartes el peso corporal entre ambos pies para detectar asimetrías y sobrecargas invisibles a simple vista.</p>
+              <ul class="ed-list">
+                <li><span class="idx">01</span> Mapa de presiones plantares y simetría izquierda/derecha.</li>
+                <li><span class="idx">02</span> Evaluación de arcos plantares y centro de gravedad.</li>
+                <li><span class="idx">03</span> Correlación clínica con tobillos, rodillas, cadera y espalda.</li>
+              </ul>
+            </div>
+
+            <div class="ed-tab-panel" id="panel-dinamico" role="tabpanel">
+              <h3>Tu pisada real al caminar y correr</h3>
+              <p>El pie cambia por completo bajo movimiento. Registramos cada fase del apoyo para corregir la causa mecánica exacta de tu molestia o lesión.</p>
+              <ul class="ed-list">
+                <li><span class="idx">01</span> Fases de impacto de talón, apoyo medio y despegue.</li>
+                <li><span class="idx">02</span> Detección exacta de hiperpronación, supinación y zonas de hiperpresión.</li>
+                <li><span class="idx">03</span> Datos clave para pacientes activos, caminantes y corredores.</li>
+              </ul>
+            </div>
+
+            <a href="https://rfi.reserve.innexa.com.mx/" target="_blank" rel="noopener noreferrer" class="btn-ed btn-ed--petrol">
+              Agendar mi estudio
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <!-- VIDEO PLACEHOLDER 01 · VERTICAL 9:16 -->
+          <div class="split-916__media" data-fade>
+            <button type="button" class="reel-frame" data-video-id="analisis-estatico-dinamico" aria-label="Ver detalles del espacio para video 01">
+              <img src="./assets/video-analisis.jpg" alt="Análisis de pisada en movimiento" class="reel-frame__photo" />
+              <div class="reel-frame__scrim"></div>
+              <div class="reel-frame__content">
+                <div class="reel-frame__top">
+                  <span class="reel-tag">Espacio para video</span>
+                  <span>9:16</span>
+                </div>
+                <div class="reel-play" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg>
+                </div>
+                <div class="reel-frame__bottom">
+                  <h4>Estudio Estático y Dinámico</h4>
+                  <p>Toca para ver el guion sugerido · 0:45 – 0:60</p>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. INDICACIONES CLÍNICAS (ÍNDICE EDITORIAL HAIRLINE)                -->
+    <!-- =================================================================== -->
+    <section class="section-ed section-ed--alt" id="casos">
+      <div class="wrap">
+        <div data-fade>
+          <span class="ed-kicker">02 · Indicaciones Clínicas</span>
+          <h2 class="ed-heading-giant">¿Cuándo necesitas una valoración?</h2>
+        </div>
+
+        <div class="cases-index">
+          <article class="case-row" data-stagger>
+            <span class="case-row__num">01</span>
+            <div>
+              <h3 class="case-row__title">Dolor de rodilla o cadera</h3>
+              <p class="case-row__desc">Molestias recurrentes al caminar, entrenar o subir escaleras causadas por desalineación desde el apoyo plantar.</p>
+            </div>
+          </article>
+
+          <article class="case-row" data-stagger>
+            <span class="case-row__num">02</span>
+            <div>
+              <h3 class="case-row__title">Fascitis plantar y talalgias</h3>
+              <p class="case-row__desc">Dolor punzante en el talón o el arco del pie, especialmente en los primeros pasos del día o jornadas de pie.</p>
+            </div>
+          </article>
+
+          <article class="case-row" data-stagger>
+            <span class="case-row__num">03</span>
+            <div>
+              <h3 class="case-row__title">Tobillo inestable o esguinces</h3>
+              <p class="case-row__desc">Torceduras repetitivas o sobrecarga lateral por pronación excesiva o falta de soporte estructural.</p>
+            </div>
+          </article>
+
+          <article class="case-row" data-stagger>
+            <span class="case-row__num">04</span>
+            <div>
+              <h3 class="case-row__title">Dolor de espalda baja</h3>
+              <p class="case-row__desc">Lumbalgia mecánica derivada de compensaciones posturales acumuladas paso tras paso.</p>
+            </div>
+          </article>
+
+          <article class="case-row" data-stagger>
+            <span class="case-row__num">05</span>
+            <div>
+              <h3 class="case-row__title">Corredores y deportistas</h3>
+              <p class="case-row__desc">Prevención de periostitis, tendinitis y optimización de la absorción de impacto en cada kilómetro.</p>
+            </div>
+          </article>
+
+          <article class="case-row" data-stagger>
+            <span class="case-row__num">06</span>
+            <div>
+              <h3 class="case-row__title">Desgaste irregular del calzado</h3>
+              <p class="case-row__desc">Suelas vencidas hacia adentro o afuera en pocos meses: evidencia directa de presiones desequilibradas.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. PROCESO CLÍNICO (TABLA EDITORIAL 3 COLUMNAS ESTILO GEN STUDIO)   -->
+    <!-- =================================================================== -->
+    <section class="section-ed" id="proceso">
+      <div class="wrap">
+        <div data-fade>
+          <span class="ed-kicker">03 · Método RFI</span>
+          <h2 class="ed-heading-giant">El mismo especialista, todo el proceso.</h2>
+        </div>
+
+        <div class="spec-table">
+          <div class="spec-row" data-stagger>
+            <div class="spec-row__phase"><small>01</small> Valoramos</div>
+            <div class="spec-row__tag">Entrevista Clínica</div>
+            <div class="spec-row__desc">Escuchamos tu historial de dolor, lesiones previas, actividad física y calzado habitual.</div>
+          </div>
+
+          <div class="spec-row" data-stagger>
+            <div class="spec-row__phase"><small>02</small> Analizamos</div>
+            <div class="spec-row__tag">Biomecánica Real</div>
+            <div class="spec-row__desc">Medimos presiones plantares y comportamiento de tu pisada en reposo y en movimiento.</div>
+          </div>
+
+          <div class="spec-row" data-stagger>
+            <div class="spec-row__phase"><small>03</small> Fabricamos</div>
+            <div class="spec-row__tag">Órtesis a Medida</div>
+            <div class="spec-row__desc">Diseñamos tus plantillas con densidades y correcciones exactas para tu anatomía.</div>
+          </div>
+
+          <div class="spec-row" data-stagger>
+            <div class="spec-row__phase"><small>04</small> Acompañamos</div>
+            <div class="spec-row__tag">Seguimiento</div>
+            <div class="spec-row__desc">Probamos el ajuste en tu calzado y damos control clínico durante tu adaptación.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. PLANTILLAS PERSONALIZADAS + VIDEO 02 (9:16 CON FOTO REAL)        -->
+    <!-- =================================================================== -->
+    <section class="section-ed section-ed--alt" id="plantillas">
+      <div class="wrap">
+        <div class="split-916 split-916--reverse">
+          <div data-fade>
+            <span class="ed-kicker">04 · Órtesis Plantares</span>
+            <h2 class="ed-heading-giant">Plantillas 100% a tu medida.</h2>
+            <p style="font-size: 1rem; color: var(--ink-muted); max-width: 520px; margin-bottom: 28px;">
+              A diferencia de las plantillas genéricas de farmacia que solo amortiguan de forma temporal, cada órtesis RFI nace de tus datos biomecánicos reales para redistribuir cargas y aliviar la causa del dolor.
+            </p>
+
+            <ul class="ed-list">
+              <li><span class="idx">RFI</span> Materiales clínicos con densidades diferenciadas por zona de presión.</li>
+              <li><span class="idx">RFI</span> Adaptadas a tu calzado diario, laboral o tenis de entrenamiento.</li>
+              <li><span class="idx">RFI</span> Entrega con prueba presencial y seguimiento directo con tu especialista.</li>
+            </ul>
+
+            <a href="https://rfi.reserve.innexa.com.mx/" target="_blank" rel="noopener noreferrer" class="btn-ed btn-ed--petrol">
+              Agendar valoración para plantillas
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+
+          <!-- VIDEO PLACEHOLDER 02 · VERTICAL 9:16 -->
+          <div class="split-916__media" data-fade>
+            <button type="button" class="reel-frame" data-video-id="plantillas-medida" aria-label="Ver detalles del espacio para video 02">
+              <img src="./assets/video-plantillas.jpg" alt="Órtesis plantares y calzado deportivo" class="reel-frame__photo" style="filter: saturate(0.75);" />
+              <div class="reel-frame__scrim"></div>
+              <div class="reel-frame__content">
+                <div class="reel-frame__top">
+                  <span class="reel-tag">Espacio para video</span>
+                  <span>9:16</span>
+                </div>
+                <div class="reel-play" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg>
+                </div>
+                <div class="reel-frame__bottom">
+                  <h4>Órtesis Plantares a Medida</h4>
+                  <p>Materiales clínicos y ajuste real · 0:30 – 0:45</p>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. RESULTADOS Y RESEÑAS REALES (Estilo Editorial Gen Studio)        -->
+    <!-- =================================================================== -->
+    <section class="section-ed" id="resenas">
+      <div class="wrap">
+        <div class="reviews-header" data-fade>
+          <div>
+            <span class="ed-kicker">05 · Confianza Clínica</span>
+            <h2 class="ed-heading-giant" style="margin-bottom: 0;">Resultados reales.</h2>
+          </div>
+          <a href="#" id="google-reviews-link" target="_blank" rel="noopener noreferrer" class="google-pill">
+            <span class="google-pill__dot"></span>
+            Ver reseñas en Google Maps ↗
+          </a>
+        </div>
+
+        <div class="reviews-grid" id="reviews-grid">
+          <!-- Renderizado desde content.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8. ALIANZAS MÉDICAS B2B (BLOQUE OSCURO PETRÓLEO + VIDEO 03 9:16)    -->
+    <!-- =================================================================== -->
+    <section class="section-ed section-ed--dark" id="alianzas">
+      <div class="wrap">
+        <div class="split-916">
+          <div data-fade>
+            <span class="ed-kicker">06 · Profesionales de la Salud (B2B)</span>
+            <h2 class="ed-heading-giant">Tu paciente sigue siendo tu paciente.</h2>
+            <p style="font-size: 1rem; color: rgba(255,255,255,0.78); max-width: 540px;">
+              Esquema transparente de colaboración para <strong>traumatólogos, ortopedistas, médicos del deporte y fisioterapeutas</strong> en Morelia y Guadalajara.
+            </p>
+
+            <ul class="b2b-list">
+              <li>
+                <span class="b2b-list__num">01</span>
+                <div>
+                  <h4>Respeto total al médico tratante</h4>
+                  <p>Tú conservas el diagnóstico y manejo integral de tu paciente; RFI complementa únicamente con análisis biomecánico y órtesis.</p>
+                </div>
+              </li>
+              <li>
+                <span class="b2b-list__num">02</span>
+                <div>
+                  <h4>Reporte biomecánico claro</h4>
+                  <p>Hallazgos estáticos y dinámicos listos para complementar tu expediente y plan terapéutico.</p>
+                </div>
+              </li>
+              <li>
+                <span class="b2b-list__num">03</span>
+                <div>
+                  <h4>Comunicación directa especialista a especialista</h4>
+                  <p>Seguimiento ágil con Alberto Campos para ajustes finos y retroalimentación clínica.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="#" id="b2b-wa-link" class="btn-ed btn-ed--olive" target="_blank" rel="noopener noreferrer">
+                Quiero colaborar con RFI
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a href="https://rfi.reserve.innexa.com.mx/" target="_blank" rel="noopener noreferrer" class="btn-ed btn-ed--outline-light">Agendar llamada / cita</a>
+            </div>
+          </div>
+
+          <!-- VIDEO PLACEHOLDER 03 · VERTICAL 9:16 -->
+          <div class="split-916__media" data-fade>
+            <button type="button" class="reel-frame" data-video-id="alianzas-medicas" aria-label="Ver detalles del espacio para video 03">
+              <img src="./assets/video-alianzas.jpg" alt="Colaboración médica clínica RFI" class="reel-frame__photo" />
+              <div class="reel-frame__scrim"></div>
+              <div class="reel-frame__content">
+                <div class="reel-frame__top">
+                  <span class="reel-tag">Espacio para video</span>
+                  <span>9:16</span>
+                </div>
+                <div class="reel-play" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg>
+                </div>
+                <div class="reel-frame__bottom">
+                  <h4>Mensaje para Médicos Aliados</h4>
+                  <p>Esquema ético de referencia · 0:45 – 0:60</p>
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 8B. VISTA PREVIA PORTAL PRIVADO DE RUTINAS                          -->
+    <!-- =================================================================== -->
+    <section class="section-ed section-ed--alt" id="portal-preview">
+      <div class="wrap">
+        <div class="portal-teaser" data-fade>
+          <div class="portal-teaser__copy">
+            <span class="ed-kicker">07 · Portal Privado RFI</span>
+            <h2 class="ed-heading-giant">Tu rehabilitación continúa en casa.</h2>
+            <p class="portal-teaser__lead">
+              Accede a nuestra biblioteca privada de rutinas y ejercicios guiados por patología — diseñada por especialistas de RFI para acelerar tu recuperación.
+            </p>
+            <div class="portal-teaser__actions">
+              <a href="./portal.html" class="btn-ed btn-ed--petrol">
+                Ingresar al Portal de Pacientes
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a href="https://wa.me/5214434375784?text=Hola%20RFI%2C%20me%20interesa%20la%20suscripci%C3%B3n%20al%20Portal%20de%20Rutinas%20Guiadas." target="_blank" rel="noopener noreferrer" class="btn-ed btn-ed--outline-dark">
+                Solicitar suscripción
+              </a>
+            </div>
+          </div>
+
+          <div class="portal-teaser__tiers">
+            <div class="tier-row">
+              <span class="tier-row__tag">Pacientes en consulta RFI</span>
+              <h3>Acceso gratuito incluido</h3>
+              <p>Si llevas tu valoración, plantillas o terapia con nosotros, tu cuenta al portal de ejercicios se activa sin costo adicional.</p>
+            </div>
+            <div class="tier-row">
+              <span class="tier-row__tag tier-row__tag--olive">Público externo</span>
+              <h3>Membresía de rutinas guiadas</h3>
+              <p>Acceso a toda la biblioteca privada por patología (fascitis plantar, rodilla, espalda baja y movilidad) mediante suscripción.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 9. SUCURSALES Y AGENDAMIENTO SIN FRICCIÓN (MORELIA & GUADALAJARA)   -->
+    <!-- =================================================================== -->
+    <section class="section-ed" id="sucursales">
+      <div class="wrap">
+        <div data-fade>
+          <span class="ed-kicker">08 · Agenda Directa</span>
+          <h2 class="ed-heading-giant">Elige tu sucursal.</h2>
+        </div>
+
+        <div class="branches-ed" id="branches-container">
+          <!-- Renderizado desde content.js sin doble selección -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PRE-FOOTER MONUMENTAL                                               -->
+    <!-- =================================================================== -->
+    <section class="prefooter">
+      <div class="wrap">
+        <div class="prefooter__bar">
+          <span>Morelia, Mich.</span>
+          <span>Rehabilitación Física Integral</span>
+          <span>Guadalajara, Jal.</span>
+        </div>
+        <div class="prefooter__word" data-fade>RFI</div>
+        <div class="prefooter__sub">Biomecánica · Órtesis Plantares · Rehabilitación</div>
+      </div>
+    </section>
+
+    </div><!-- /.page-sheet -->
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER EDITORIAL 3 COLUMNAS                                           -->
+  <!-- ===================================================================== -->
+  <footer class="footer-ed">
+    <div class="wrap">
+      <div class="footer-ed__grid">
+        <div class="footer-ed__col">
+          <h4>Contacto Directo</h4>
+          <p>Lun – Vie · 10:00 a 19:00</p>
+          <a href="https://wa.me/5214434375784" target="_blank" rel="noopener noreferrer">WhatsApp · 443 437 5784</a>
+          <a href="https://rfi.reserve.innexa.com.mx/" target="_blank" rel="noopener noreferrer">Agenda en línea (Innexa Reserve)</a>
+        </div>
+
+        <div class="footer-ed__col footer-ed__col--center">
+          <h4>Navegación</h4>
+          <div class="footer-ed__nav">
+            <a href="#analisis">Análisis</a>
+            <a href="#proceso">Proceso</a>
+            <a href="#plantillas">Plantillas</a>
+            <a href="#resenas">Reseñas</a>
+            <a href="#alianzas">Médicos</a>
+            <a href="#sucursales">Sedes</a>
+          </div>
+          <div class="footer-ed__nav" style="margin-bottom: 10px;">
+            <a id="ft-ig" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a id="ft-fb" href="#" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a id="ft-tt" href="#" target="_blank" rel="noopener noreferrer">TikTok</a>
+          </div>
+          <a href="./portal.html" class="portal-note">Portal de Pacientes · <span>Ingresar →</span></a>
+        </div>
+
+        <div class="footer-ed__col footer-ed__col--right">
+          <h4>Sedes Clínicas</h4>
+          <p>Cuautla 296 · Morelia, Michoacán</p>
+          <p>Av. Yaquis #136, Col. Vallarta Norte · Guadalajara, Jal.</p>
+        </div>
+      </div>
+
+      <div class="footer-ed__bottom">
+        <span>© <span id="year-now">2026</span> RFI — Rehabilitación Física Integral</span>
+        <span>Demo v2 Editorial · Lista para CMS y Portal Fase 2</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL GUION DE VIDEO 9:16                                             -->
+  <!-- ===================================================================== -->
+  <div class="ed-modal-backdrop" id="video-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="vm-title">
+    <div class="ed-modal">
+      <button type="button" class="ed-modal__close" data-close-modal aria-label="Cerrar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <span class="ed-kicker" id="vm-code" style="margin-bottom: 10px;">VIDEO 01 · 9:16</span>
+      <h3 class="ed-modal__title" id="vm-title">Título</h3>
+      <p class="ed-modal__sub" id="vm-meta">Ubicación</p>
+      <div class="ed-modal__brief" id="vm-brief"></div>
+      <button type="button" class="btn-ed btn-ed--petrol" style="width: 100%;" data-close-modal>Volver a la demo</button>
+    </div>
+  </div>
+
+  <!-- Lenis Smooth Scroll (jsDelivr) + GSAP + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script src="./content.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

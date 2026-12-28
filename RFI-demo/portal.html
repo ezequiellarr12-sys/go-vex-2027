@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Portal de Pacientes &amp; Admin | RFI — Rehabilitación Física Integral</title>
+  <meta name="description" content="Portal privado de rutinas guiadas y panel de administración de RFI — Rehabilitación Física Integral." />
+  <meta name="theme-color" content="#0B3C49" />
+  <link rel="canonical" href="https://go-vex.mx/RFI-demo/portal.html" />
+  <link rel="icon" type="image/webp" href="./assets/favicon.webp" />
+  <link rel="apple-touch-icon" href="./assets/favicon.webp" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Portal de Pacientes | RFI — Rehabilitación Física Integral" />
+  <meta property="og:description" content="Biblioteca privada de rutinas y ejercicios guiados por especialistas de RFI." />
+  <meta property="og:url" content="https://go-vex.mx/RFI-demo/portal.html" />
+  <meta property="og:image" content="https://go-vex.mx/RFI-demo/assets/hero-biomechanics.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./portal.css" />
+</head>
+<body class="portal-body">
+
+  <!-- ===================================================================== -->
+  <!-- CABECERA DEL PORTAL                                                   -->
+  <!-- ===================================================================== -->
+  <header class="portal-header">
+    <div class="wrap portal-header__inner">
+      <a href="./index.html" class="portal-brand" aria-label="Volver a RFI">
+        <img src="./assets/rfi-logo-white.webp" alt="RFI" />
+        <span class="portal-brand__badge">Portal Privado</span>
+      </a>
+
+      <div class="portal-header__right">
+        <div class="user-chip" id="user-chip" style="display: none;">
+          <span id="user-chip-name">Usuario</span>
+          <span class="user-chip__role" id="user-chip-role">Paciente</span>
+        </div>
+        <button type="button" class="portal-back" id="btn-logout" style="display: none;">Cerrar sesión</button>
+        <a href="./index.html" class="portal-back">← Volver al sitio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="portal-main">
+    <div class="wrap">
+
+      <!-- ================================================================= -->
+      <!-- VISTA 1: INICIO DE SESIÓN (SIMULADO LOCAL)                        -->
+      <!-- ================================================================= -->
+      <section class="portal-view is-active" id="view-login">
+        <div class="auth-shell">
+          <span class="ed-kicker" style="margin-bottom: 10px;">Acceso Privado · RFI</span>
+          <h1 class="auth-title">Portal de Rutinas</h1>
+          <p class="auth-sub">Ingresa con el correo y contraseña asignados por tu especialista RFI.</p>
+
+          <div class="auth-alert auth-alert--error" id="login-error" role="alert"></div>
+          <div class="auth-alert auth-alert--success" id="login-success" role="status"></div>
+
+          <form id="login-form">
+            <div class="field">
+              <label for="login-email">Correo electrónico</label>
+              <input type="email" id="login-email" required placeholder="tu@correo.com" autocomplete="email" />
+            </div>
+
+            <div class="field">
+              <label for="login-password">Contraseña</label>
+              <input type="password" id="login-password" required placeholder="••••••••" autocomplete="current-password" />
+            </div>
+
+            <div class="auth-row">
+              <button type="button" class="link-subtle" id="btn-forgot">¿Olvidaste tu contraseña?</button>
+            </div>
+
+            <button type="submit" class="btn-ed btn-ed--petrol" style="width: 100%;">
+              Iniciar sesión
+            </button>
+          </form>
+
+          <!-- Accesos de prueba discretos para demo en vivo -->
+          <div class="demo-creds">
+            <div class="demo-creds__label">Accesos rápidos de demostración (1 clic)</div>
+            <div class="demo-creds__grid">
+              <button type="button" class="demo-cred-btn" data-fill-email="paciente@rfi.com" data-fill-pass="1234">
+                <strong>Paciente RFI</strong>
+                <span>paciente@rfi.com · 1234</span>
+              </button>
+              <button type="button" class="demo-cred-btn" data-fill-email="admin@rfi.com" data-fill-pass="1234">
+                <strong>Administrador</strong>
+                <span>admin@rfi.com · 1234</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VISTA 2: BIBLIOTECA PRIVADA DE VIDEOS (PACIENTE / SUSCRIPTOR)     -->
+      <!-- ================================================================= -->
+      <section class="portal-view" id="view-library">
+        <div class="portal-top-bar">
+          <div>
+            <span class="ed-kicker" style="margin-bottom: 8px;">Biblioteca Privada · RFI</span>
+            <h1 class="portal-h1">Rutinas y Ejercicios Guiados</h1>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" class="btn-ed btn-ed--outline-dark" id="btn-back-admin" style="display: none;">← Volver al Panel Admin</button>
+            <button type="button" class="btn-ed btn-ed--outline-dark" id="btn-change-pass">Cambiar contraseña</button>
+          </div>
+        </div>
+
+        <div class="portal-controls">
+          <div class="filter-pills" id="category-filters">
+            <button type="button" class="filter-pill is-active" data-cat="Todas">Todas</button>
+            <button type="button" class="filter-pill" data-cat="Fascitis Plantar">Fascitis Plantar</button>
+            <button type="button" class="filter-pill" data-cat="Dolor de Rodilla">Dolor de Rodilla</button>
+            <button type="button" class="filter-pill" data-cat="Espalda Baja">Espalda Baja</button>
+            <button type="button" class="filter-pill" data-cat="Movilidad y Estiramientos">Movilidad</button>
+          </div>
+
+          <input type="search" id="library-search" class="search-input" placeholder="Buscar ejercicio o patología..." aria-label="Buscar ejercicio" />
+        </div>
+
+        <div class="library-grid" id="library-grid">
+          <!-- Renderizado desde portal.js -->
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- VISTA 3: PANEL DE ADMINISTRADOR (SOLO RFI / ALBERTO)              -->
+      <!-- ================================================================= -->
+      <section class="portal-view" id="view-admin">
+        <div class="portal-top-bar">
+          <div>
+            <span class="ed-kicker" style="margin-bottom: 8px;">Administración · RFI</span>
+            <h1 class="portal-h1">Panel de Control</h1>
+          </div>
+          <button type="button" class="btn-ed btn-ed--olive" id="btn-preview-library">
+            Ver Biblioteca como Paciente →
+          </button>
+        </div>
+
+        <div class="admin-stats">
+          <div class="stat-box">
+            <div class="stat-box__num" id="stat-active">0</div>
+            <div class="stat-box__label">Usuarios activos</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box__num" id="stat-paused">0</div>
+            <div class="stat-box__label">Accesos pausados</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box__num" id="stat-videos">0</div>
+            <div class="stat-box__label">Videos publicados</div>
+          </div>
+        </div>
+
+        <!-- Medidor y límite duro de 10 GB (Cloudflare R2) -->
+        <div class="storage-meter">
+          <div class="storage-meter__top">
+            <div>Almacenamiento de videos · <strong id="storage-used-label">0.00 GB / 10.00 GB</strong></div>
+            <span>Límite incluido: 10 GB · Máx. 500 MB por video</span>
+          </div>
+          <div class="storage-meter__bar">
+            <div class="storage-meter__fill" id="storage-fill"></div>
+          </div>
+        </div>
+
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab is-active" role="tab" data-admin-tab="users">A · Gestión de Usuarios</button>
+          <button type="button" class="admin-tab" role="tab" data-admin-tab="videos">B · Gestión de Videos (.mp4)</button>
+        </div>
+
+        <!-- PESTAÑA A: GESTIÓN DE USUARIOS -->
+        <div class="admin-pane is-active" id="pane-users">
+          <div class="admin-card">
+            <h2 class="admin-card__title">Dar de alta nuevo usuario</h2>
+            <form id="create-user-form">
+              <div class="field">
+                <label for="u-name">Nombre completo</label>
+                <input type="text" id="u-name" required placeholder="Ej. Mariana López" />
+              </div>
+              <div class="field">
+                <label for="u-email">Correo (Gmail / Email)</label>
+                <input type="email" id="u-email" required placeholder="mariana@gmail.com" />
+              </div>
+              <div class="field">
+                <label for="u-pass">Contraseña inicial</label>
+                <input type="text" id="u-pass" required value="rfi2026" />
+              </div>
+              <div class="field">
+                <label for="u-type">Tipo de acceso</label>
+                <select id="u-type">
+                  <option value="Paciente RFI">Paciente RFI (Incluido)</option>
+                  <option value="Suscriptor">Suscriptor externo</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-ed btn-ed--petrol" style="width: 100%;">
+                Crear acceso
+              </button>
+            </form>
+          </div>
+
+          <div class="admin-card">
+            <h2 class="admin-card__title">Usuarios registrados</h2>
+            <div class="table-wrap">
+              <table class="ed-table">
+                <thead>
+                  <tr>
+                    <th>Usuario</th>
+                    <th>Tipo</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="users-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PESTAÑA B: GESTIÓN DE VIDEOS (SUBIDA EN 1 CLIC) -->
+        <div class="admin-pane" id="pane-videos">
+          <div class="admin-card">
+            <h2 class="admin-card__title">Subir nuevo video de rutina</h2>
+            <form id="upload-video-form">
+              <div class="field">
+                <label for="v-title">Título del ejercicio</label>
+                <input type="text" id="v-title" required placeholder="Ej. Descarga plantar con pelota" />
+              </div>
+              <div class="field">
+                <label for="v-cat">Categoría / Patología</label>
+                <select id="v-cat">
+                  <option value="Fascitis Plantar">Fascitis Plantar</option>
+                  <option value="Dolor de Rodilla">Dolor de Rodilla</option>
+                  <option value="Espalda Baja">Espalda Baja</option>
+                  <option value="Movilidad y Estiramientos">Movilidad y Estiramientos</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="v-desc">Descripción corta</label>
+                <textarea id="v-desc" rows="2" required placeholder="Indicaciones breves, series y repeticiones sugeridas."></textarea>
+              </div>
+
+              <label class="dropzone" id="video-dropzone" for="v-file">
+                <input type="file" id="v-file" accept="video/mp4,video/webm,video/quicktime" />
+                <div class="dropzone__title" id="dropzone-label">Arrastra tu archivo .MP4 aquí o haz clic</div>
+                <div class="dropzone__hint">Sin YouTube ni enlaces externos · Máx. 500 MB por archivo (tope 10 GB)</div>
+              </label>
+
+              <div class="upload-progress" id="upload-progress">
+                <div class="upload-progress__bar">
+                  <div class="upload-progress__fill" id="upload-fill"></div>
+                </div>
+                <div class="upload-progress__text" id="upload-text">Subiendo video... 0%</div>
+              </div>
+
+              <button type="submit" class="btn-ed btn-ed--olive" id="btn-upload-submit" style="width: 100%;">
+                Subir y publicar en biblioteca
+              </button>
+            </form>
+          </div>
+
+          <div class="admin-card">
+            <h2 class="admin-card__title">Videos en biblioteca</h2>
+            <div class="table-wrap">
+              <table class="ed-table">
+                <thead>
+                  <tr>
+                    <th>Video</th>
+                    <th>Categoría</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="videos-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL REPRODUCTOR PROTEGIDO                                           -->
+  <!-- ===================================================================== -->
+  <div class="ed-modal-backdrop" id="player-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div class="ed-modal player-modal">
+      <button type="button" class="ed-modal__close" id="btn-close-player" aria-label="Cerrar reproductor">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <span class="ed-kicker" id="pm-cat" style="margin-bottom: 8px;">Categoría</span>
+      <h3 class="ed-modal__title" id="pm-title">Título del ejercicio</h3>
+      <p class="ed-modal__sub" id="pm-desc">Descripción</p>
+
+      <div class="player-stage" id="player-stage" oncontextmenu="return false;">
+        <!-- Reproductor <video controls controlsList="nodownload"> o preview demo -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de confirmación -->
+  <div class="portal-toast" id="portal-toast" role="status" aria-live="polite"></div>
+
+  <script src="./portal.js"></script>
+</body>
+</html>
