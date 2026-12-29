@@ -15,7 +15,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (hasGSAP) {
     gsap.registerPlugin(ScrollTrigger);
-    gsap.config({ force3D: true });
+    gsap.config({ force3D: true   // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
   }
 
   // =========================================================================
@@ -28,13 +48,53 @@ document.addEventListener("DOMContentLoaded", () => {
       wheelMultiplier: 1.15,
       touchMultiplier: 1.2,
       smoothWheel: true
-    });
+      // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
 
     if (hasGSAP) {
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add((time) => {
         lenis.raf(time * 1000);
-      });
+        // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
       gsap.ticker.lagSmoothing(0);
     } else {
       const raf = (time) => {
@@ -53,12 +113,92 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!target) return;
       e.preventDefault();
       if (lenis) {
-        lenis.scrollTo(target, { offset: -16, duration: 0.95 });
-      } else {
-        target.scrollIntoView({ behavior: "smooth" });
+        lenis.scrollTo(target, { offset: -16, duration: 0.95   // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
       }
-    });
+    }
   });
+});
+      } else {
+        target.scrollIntoView({ behavior: "smooth"   // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
+      }
+      // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
+    // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
 
   // =========================================================================
   // 2. POBLAR DATOS REALES DESDE content.js
@@ -169,10 +309,70 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     if (lenis) lenis.stop();
 
-    gsap.set(".hero-ed__title .line-inner", { yPercent: 112 });
-    gsap.set("[data-hero-anim]", { opacity: 0, y: 18 });
+    gsap.set(".hero-ed__title .line-inner", { yPercent: 112   // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
+    gsap.set("[data-hero-anim]", { opacity: 0, y: 18   // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
 
-    const intro = gsap.timeline({ onComplete: unlockPage });
+    const intro = gsap.timeline({ onComplete: unlockPage   // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
 
     intro
       .to(".preloader__kicker", { opacity: 1, duration: 0.28, ease: "power2.out" })
@@ -214,7 +414,27 @@ document.addEventListener("DOMContentLoaded", () => {
               span.textContent = part;
               frag.appendChild(span);
             }
-          });
+            // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
           node.parentNode.replaceChild(frag, node);
         } else if (node.nodeType === Node.ELEMENT_NODE) {
           Array.from(node.childNodes).forEach(wrapWords);
@@ -254,8 +474,48 @@ document.addEventListener("DOMContentLoaded", () => {
           start: "top 84%",
           once: true
         }
-      });
-    });
+        // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
+      // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
 
     // 4d. Bloques fade-up rápidos y fluidos (solo transform + opacity)
     gsap.utils.toArray("[data-fade]").forEach((el) => {
@@ -269,8 +529,48 @@ document.addEventListener("DOMContentLoaded", () => {
           start: "top 88%",
           once: true
         }
-      });
-    });
+        // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
+      // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
 
     // 4e. Filas y grids escalonados
     document.querySelectorAll(".cases-index, .spec-table, .reviews-grid, .branches-ed").forEach((group) => {
@@ -287,8 +587,48 @@ document.addEventListener("DOMContentLoaded", () => {
           start: "top 86%",
           once: true
         }
-      });
-    });
+        // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
+      // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
   }
 
   // =========================================================================
@@ -310,12 +650,52 @@ document.addEventListener("DOMContentLoaded", () => {
       e.stopPropagation();
       const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
       setDropdown(!isOpen);
-    });
+      // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
   }
 
   document.querySelectorAll("[data-nav-link]").forEach((link) => {
     link.addEventListener("click", () => setDropdown(false));
+    // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
   });
+});
 
   document.addEventListener("click", (e) => {
     if (
@@ -326,7 +706,27 @@ document.addEventListener("DOMContentLoaded", () => {
     ) {
       setDropdown(false);
     }
+    // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
   });
+});
 
   window.addEventListener(
     "scroll",
@@ -349,16 +749,116 @@ document.addEventListener("DOMContentLoaded", () => {
         const active = t === tab;
         t.classList.toggle("is-active", active);
         t.setAttribute("aria-selected", String(active));
-      });
+        // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
       panels.forEach((p) => {
         const isMatch = p.id === `panel-${id}`;
         p.classList.toggle("is-active", isMatch);
         if (isMatch && hasGSAP && !prefersReduced) {
-          gsap.fromTo(p, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" });
-        }
-      });
-    });
+          gsap.fromTo(p, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out"   // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
   });
+});
+        }
+        // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
+      // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
+    // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
 
   // =========================================================================
   // 7. MODAL GUION DE VIDEO 9:16
@@ -392,18 +892,98 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target.closest("[data-close-modal]")) {
       closeModal();
     }
+    // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
   });
+});
 
   if (videoModal) {
     videoModal.addEventListener("click", (e) => {
       if (e.target === videoModal) closeModal();
-    });
+      // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
   }
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       closeModal();
       setDropdown(false);
+    }
+    // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
+    }
+  });
+});
+  // =========================================================================
+  // 8. VENTANA FLOTANTE CENTRADA PARA AGENDAR EN INNEXA (Con fallback seguro)
+  // =========================================================================
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest('a[href^="https://rfi.reserve.innexa.com.mx"]');
+    if (!link) return;
+    // En escritorio abrimos ventana emergente centrada para no perder de vista la web RFI
+    if (window.innerWidth >= 768) {
+      const w = 540;
+      const h = 760;
+      const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+      const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+      const features = `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes,noopener=yes,noreferrer=yes`;
+      const popup = window.open(link.href, "innexaRfiBooking", features);
+      if (popup) {
+        e.preventDefault();
+        popup.focus();
+      }
     }
   });
 });
