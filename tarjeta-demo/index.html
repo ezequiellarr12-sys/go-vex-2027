@@ -527,42 +527,92 @@
       </div>
 
       <!-- ================================================================= -->
-      <!-- 5. TARJETA BENTO MEDIANA: "DATOS PARA TRANSFERIR" (DINÁMICA)      -->
-      <!--    0 cuentas -> se oculta | 1 cuenta -> directo | 2+ -> selector  -->
+      <!-- 5. BENTO COMPACTO SIMÉTRICO: TRANSFERIR + CÓMO LLEGAR             -->
+      <!--    0 activos -> oculto | 1 activo -> ancho completo | 2 -> 2 cols -->
       <!-- ================================================================= -->
-      <section id="bank-section" class="hidden reveal-item mt-3" style="transition-delay: 300ms;">
-        <button
-          id="btn-open-bank-modal"
-          type="button"
-          class="w-full group text-left bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#111827]/25 rounded-[22px] p-3.5 shadow-card hover:shadow-cardHover active:scale-[0.98] transition-all duration-150"
-        >
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div
-                class="w-[40px] h-[40px] rounded-full flex items-center justify-center shrink-0"
-                style="background-color: var(--brand-tint); color: var(--brand-accent);"
-              >
-                <svg class="w-[19px] h-[19px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect>
-                  <line x1="2" y1="10" x2="22" y2="10"></line>
+      <section id="bottom-bento-section" class="hidden reveal-item mt-3" style="transition-delay: 300ms;">
+        <div id="bottom-bento-grid" class="grid grid-cols-1 gap-3">
+
+          <!-- Tarjeta: Datos para transferir -->
+          <button
+            id="btn-open-bank-modal"
+            type="button"
+            class="hidden w-full group text-left bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#111827]/25 rounded-[20px] p-3.5 shadow-card hover:shadow-cardHover active:scale-[0.98] transition-all duration-150 flex flex-col justify-between"
+          >
+            <div class="w-full flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div
+                  class="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0"
+                  style="background-color: var(--brand-tint); color: var(--brand-accent);"
+                >
+                  <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="5" width="20" height="14" rx="2" ry="2"></rect>
+                    <line x1="2" y1="10" x2="22" y2="10"></line>
+                  </svg>
+                </div>
+                <div id="bank-inline-title" class="min-w-0">
+                  <h2 class="text-[14.5px] font-semibold text-[#111827] leading-tight truncate">Datos para transferir</h2>
+                  <p id="bank-card-subtitle" class="text-[11px] text-[#6B7280] mt-0.5 leading-tight truncate">Ver CLABE y datos</p>
+                </div>
+              </div>
+
+              <span class="shrink-0 w-6 h-6 rounded-full bg-[#F3F4F6] text-[#6B7280] group-hover:text-[#111827] flex items-center justify-center transition-colors">
+                <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
-              </div>
-              <div class="min-w-0">
-                <h2 class="text-[15px] font-semibold text-[#111827] leading-tight">Datos para transferir</h2>
-                <p id="bank-card-subtitle" class="text-[11.5px] text-[#6B7280] mt-0.5 leading-tight truncate">Ver CLABE y datos</p>
-              </div>
+              </span>
             </div>
 
-            <span class="shrink-0 w-7 h-7 rounded-full bg-[#F3F4F6] text-[#6B7280] group-hover:text-[#111827] flex items-center justify-center transition-colors">
-              <svg class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="9 18 15 12 9 6"></polyline>
-              </svg>
-            </span>
-          </div>
+            <!-- Título compacto cuando comparte fila 2-col con Cómo llegar -->
+            <div id="bank-compact-title" class="hidden mt-2.5 min-w-0">
+              <h2 class="text-[14px] font-semibold text-[#111827] leading-snug truncate">Transferir</h2>
+              <p id="bank-compact-subtitle" class="text-[11px] text-[#6B7280] truncate">Ver CLABE</p>
+            </div>
 
-          <!-- Vista rápida de 1 o varias cuentas -->
-          <div id="bank-preview-wrap" class="mt-2.5"></div>
-        </button>
+            <!-- Vista rápida de 1 o varias cuentas (solo en modo ancho completo) -->
+            <div id="bank-preview-wrap" class="mt-2.5"></div>
+          </button>
+
+          <!-- Tarjeta: Cómo llegar (Google Maps) -->
+          <a
+            id="btn-open-maps-card"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden w-full group text-left bg-[#FFFFFF] border border-[#E5E7EB] hover:border-[#111827]/25 rounded-[20px] p-3.5 shadow-card hover:shadow-cardHover active:scale-[0.98] transition-all duration-150 flex flex-col justify-between"
+          >
+            <div class="w-full flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div
+                  class="w-[36px] h-[36px] rounded-full flex items-center justify-center shrink-0"
+                  style="background-color: var(--brand-tint); color: var(--brand-accent);"
+                >
+                  <svg class="w-[17px] h-[17px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div id="maps-inline-title" class="min-w-0">
+                  <h2 class="text-[14.5px] font-semibold text-[#111827] leading-tight truncate">Cómo llegar</h2>
+                  <p id="maps-inline-subtitle" class="text-[11px] text-[#6B7280] mt-0.5 leading-tight truncate">Abrir ubicación en Google Maps</p>
+                </div>
+              </div>
+
+              <span class="shrink-0 w-6 h-6 rounded-full bg-[#F3F4F6] text-[#6B7280] group-hover:text-[#111827] flex items-center justify-center transition-colors">
+                <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </span>
+            </div>
+
+            <!-- Título compacto cuando comparte fila 2-col con Transferir -->
+            <div id="maps-compact-title" class="hidden mt-2.5 min-w-0">
+              <h2 class="text-[14px] font-semibold text-[#111827] leading-snug truncate">Cómo llegar</h2>
+              <p id="maps-compact-subtitle" class="text-[11px] text-[#6B7280] truncate">Abrir en Maps</p>
+            </div>
+          </a>
+
+        </div>
       </section>
 
     </main>
@@ -746,8 +796,10 @@
       },
 
       ubicacion: {
+        activo: true,
         ciudad: "Morelia, Mich.",
-        mapsUrl: "",
+        texto: "Morelia, Mich.",
+        mapsUrl: "https://maps.google.com/?q=Morelia,+Michoacan",
       },
 
       redes: {
@@ -1167,7 +1219,9 @@
         }
 
         if (d.ubicacion && typeof d.ubicacion === "object") {
+          if (typeof d.ubicacion.activo === "boolean") baseConfig.ubicacion.activo = d.ubicacion.activo;
           if (typeof d.ubicacion.ciudad === "string") baseConfig.ubicacion.ciudad = cleanStr(d.ubicacion.ciudad, 80);
+          if (typeof d.ubicacion.texto === "string") baseConfig.ubicacion.texto = cleanStr(d.ubicacion.texto, 80);
           if (typeof d.ubicacion.mapsUrl === "string") baseConfig.ubicacion.mapsUrl = safeExternalUrl(d.ubicacion.mapsUrl);
         }
 
@@ -1712,9 +1766,6 @@
       if (emailVal && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
         bentoItems.push({ kind: "email", title: "Correo", subtitle: emailVal, bg: "var(--brand-tint)", color: "var(--brand-accent)", href: safeExternalUrl(`mailto:${emailVal}`, { allowMailto: true }), external: false });
       }
-      if (mapsUrl) {
-        bentoItems.push({ kind: "maps", title: "Ubicación", subtitle: cleanStr(cfg.ubicacion?.ciudad, 40) || "Google Maps", bg: "var(--brand-tint)", color: "var(--brand-accent)", href: mapsUrl });
-      }
       if (webUrl) {
         bentoItems.push({ kind: "web", title: "Sitio web", subtitle: "Visitar página", bg: "#F1F5F9", color: "#0F172A", href: webUrl });
       }
@@ -1812,15 +1863,45 @@
       ctaBtn.addEventListener("click", toggleFlip);
       flipInner.addEventListener("click", toggleFlip);
 
-      // 12. MODAL BANCARIO DINÁMICO (0 -> OCULTO | 1 -> DIRECTO | 2+ -> SELECTOR)
+      // 12. BENTO INFERIOR COMPACTO: TRANSFERIR + CÓMO LLEGAR (SIMÉTRICO)
       const validAccounts = Array.isArray(cfg.cuentas)
         ? cfg.cuentas.filter((acc) => acc && (cleanStr(acc.clabe, 40) || cleanStr(acc.secondaryValue, 40))).slice(0, 6)
         : [];
+      const hasBank = validAccounts.length > 0;
+      const hasMaps = Boolean(cfg.ubicacion && cfg.ubicacion.activo === true && mapsUrl);
+      const isBothBottom = hasBank && hasMaps;
 
-      const bankSection = document.getElementById("bank-section");
+      const bottomBentoSection = document.getElementById("bottom-bento-section");
+      const bottomBentoGrid = document.getElementById("bottom-bento-grid");
       const bankOpenBtn = document.getElementById("btn-open-bank-modal");
+      const bankInlineTitle = document.getElementById("bank-inline-title");
+      const bankCompactTitle = document.getElementById("bank-compact-title");
+      const bankCompactSubtitle = document.getElementById("bank-compact-subtitle");
       const bankCardSubtitle = document.getElementById("bank-card-subtitle");
       const bankPreviewWrap = document.getElementById("bank-preview-wrap");
+      const mapsCardBtn = document.getElementById("btn-open-maps-card");
+      const mapsInlineTitle = document.getElementById("maps-inline-title");
+      const mapsInlineSubtitle = document.getElementById("maps-inline-subtitle");
+      const mapsCompactTitle = document.getElementById("maps-compact-title");
+      const mapsCompactSubtitle = document.getElementById("maps-compact-subtitle");
+
+      if (hasBank || hasMaps) {
+        bottomBentoSection.classList.remove("hidden");
+        bottomBentoGrid.className = isBothBottom ? "grid grid-cols-2 gap-3" : "grid grid-cols-1 gap-3";
+      }
+
+      if (hasMaps) {
+        mapsCardBtn.classList.remove("hidden");
+        mapsCardBtn.setAttribute("href", mapsUrl);
+        const mapsSub = cleanStr(cfg.ubicacion.texto || cfg.ubicacion.ciudad, 50) || "Abrir en Maps";
+        mapsInlineSubtitle.textContent = mapsSub;
+        mapsCompactSubtitle.textContent = mapsSub;
+        if (isBothBottom) {
+          mapsInlineTitle.classList.add("hidden");
+          mapsCompactTitle.classList.remove("hidden");
+          mapsCardBtn.classList.add("min-h-[104px]");
+        }
+      }
       const bankBackdrop = document.getElementById("bank-modal-backdrop");
       const bankModalCard = document.getElementById("bank-modal-card");
       const bankViewPicker = document.getElementById("bank-view-picker");
@@ -2088,8 +2169,20 @@
         if (scrollTop) smoothScrollTo(0, 560);
       }
 
-      if (validAccounts.length > 0) {
-        bankSection.classList.remove("hidden");
+      if (hasBank) {
+        bankOpenBtn.classList.remove("hidden");
+        if (isBothBottom) {
+          bankInlineTitle.classList.add("hidden");
+          bankCompactTitle.classList.remove("hidden");
+          bankPreviewWrap.classList.add("hidden");
+          bankOpenBtn.classList.add("min-h-[104px]");
+          if (validAccounts.length === 1) {
+            const p = getBankPreset(validAccounts[0].bankPreset);
+            bankCompactSubtitle.textContent = cleanStr(validAccounts[0].bankName, 24) || p.brandMark;
+          } else {
+            bankCompactSubtitle.textContent = `${validAccounts.length} cuentas`;
+          }
+        }
         if (validAccounts.length === 1) {
           const acc = validAccounts[0];
           const p = getBankPreset(acc.bankPreset);
@@ -2175,10 +2268,10 @@
         bankBackdrop.addEventListener("click", (e) => { if (e.target === bankBackdrop) closeBankModal(false); });
       }
 
-      // Detección automática (nudge) si la tarjeta de transferencia queda tapada en móvil
+      // Detección automática (nudge) si la fila inferior queda tapada en móvil
       function checkTransferVisibilityAndNudge() {
-        if (userInteracted || isFlipped || validAccounts.length === 0 || !bankBackdrop.classList.contains("is-hidden")) return;
-        const rect = bankOpenBtn.getBoundingClientRect();
+        if (userInteracted || isFlipped || (!hasBank && !hasMaps) || !bankBackdrop.classList.contains("is-hidden")) return;
+        const rect = bottomBentoSection.getBoundingClientRect();
         const vh = Math.min(window.innerHeight || 0, window.visualViewport ? window.visualViewport.height : (window.innerHeight || 9999));
         const overflowBottom = rect.bottom - (vh - 18);
         if (overflowBottom > 8) {
