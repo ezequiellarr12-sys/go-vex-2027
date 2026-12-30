@@ -1689,8 +1689,8 @@
       }
       if (fbUrl) {
         previewRows.push({ icon: "facebook", color: "#111827", text: fbLabel, cls: "text-[12.5px] min-[390px]:text-[13px] font-medium truncate" });
-      } else if (cleanStr(cfg.ubicacion?.ciudad, 60)) {
-        previewRows.push({ icon: "maps", color: "var(--brand-accent)", text: cleanStr(cfg.ubicacion.ciudad, 60), cls: "text-[12.5px] min-[390px]:text-[13px] font-medium text-[#6B7280] truncate" });
+      } else if (ttUrl) {
+        previewRows.push({ icon: "tiktok", color: "#111827", text: extractHandle(ttUrl, "@") || "TikTok", cls: "text-[12.5px] min-[390px]:text-[13px] font-medium truncate" });
       } else if (emailVal) {
         previewRows.push({ icon: "email", color: "var(--brand-accent)", text: emailVal, cls: "text-[12px] font-medium text-[#6B7280] truncate" });
       }
@@ -1703,10 +1703,11 @@
         frontList.appendChild(div);
       });
 
-      // 10. CAJÓN BENTO DESPLEGABLE DINÁMICO (0, 1, 2, 3, 4+ SIN HUECOS VACÍOS)
+      // 10. CAJÓN BENTO DESPLEGABLE DINÁMICO
+      //     Si tiene TikTok: quita "Llamar ahora" y deja WhatsApp -> Instagram -> Facebook -> TikTok (2x2 limpio)
       const bentoItems = [];
 
-      if (contactPhones.length > 0) {
+      if (!ttUrl && contactPhones.length > 0) {
         bentoItems.push({
           kind: "phone",
           title: "Llamar ahora",
