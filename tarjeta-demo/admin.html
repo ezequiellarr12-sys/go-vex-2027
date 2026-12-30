@@ -72,14 +72,6 @@
       transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
     }
     #floatingToast.is-visible { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
-    .color-swatch { width: 38px; height: 38px; padding: 2px; border-radius: 0.65rem; border: 1px solid #E2E8F0; background: #FFFFFF; cursor: pointer; }
-    .theme-preset {
-      padding: 0.45rem 0.78rem; border-radius: 9999px; font-size: 0.74rem; font-weight: 600;
-      border: 1px solid #E2E8F0; background: #FFFFFF; color: #0B0F19;
-      display: inline-flex; align-items: center; gap: 0.4rem; transition: background-color 0.14s, border-color 0.14s, transform 0.1s;
-    }
-    .theme-preset:hover { background: #EFF6FF; border-color: #BFDBFE; }
-    .theme-preset:active { transform: scale(0.96); }
   </style>
 </head>
 <body class="font-sans antialiased min-h-screen flex flex-col">
@@ -105,7 +97,7 @@
           </svg>
           <div class="flex items-center gap-2">
             <span class="font-semibold text-base tracking-tighter2 text-ink">Go-Vex</span>
-            <span class="px-2 py-0.5 rounded-full bg-iconTint text-brand text-[11px] font-semibold">Tarjetas</span>
+            <span class="px-2 py-0.5 rounded-full bg-iconTint text-brand text-[11px] font-semibold">Panel</span>
           </div>
         </div>
 
@@ -129,7 +121,7 @@
           <div class="text-center space-y-1.5">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surfaceLight border border-hairline text-[11px] font-medium text-slateBody">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              Administración de Tarjeta Digital
+              Administración de Tarjeta
             </span>
             <h1 class="text-2xl font-bold text-ink tracking-editorial pt-1">Iniciar sesión</h1>
             <p class="text-sm text-slateBody">Entra con el correo y contraseña de tu cuenta Go-Vex.</p>
@@ -201,7 +193,7 @@
         </div>
       </section>
 
-      <!-- VISTA 2: EDITOR -->
+      <!-- VISTA 2: EDITOR (SIMPLE Y DIRECTO, IGUAL QUE BIO-MICH) -->
       <section id="editorView" class="hidden space-y-5">
 
         <!-- Sesión y slug -->
@@ -216,7 +208,7 @@
 
           <div class="flex flex-col sm:flex-row gap-2.5">
             <div class="flex-1">
-              <label class="lbl" for="tarjetaIdInput">ID de la tarjeta (slug en <code class="font-mono text-[11px]">tarjetas</code>)</label>
+              <label class="lbl" for="tarjetaIdInput">ID de la tarjeta (slug)</label>
               <input id="tarjetaIdInput" class="inp font-mono" type="text" placeholder="tarjeta-demo" autocapitalize="none" autocorrect="off" />
             </div>
             <div class="flex items-end">
@@ -235,242 +227,84 @@
                 <button id="btnSendAccess" type="button" class="w-full sm:w-auto min-h-[46px] px-5 rounded-xl bg-ink hover:bg-slate-800 text-white text-sm font-semibold transition-colors disabled:opacity-50 whitespace-nowrap">Activar y enviar acceso</button>
               </div>
             </div>
-            <p class="text-[11.5px] text-slateBody">Crea su cuenta sin cerrar tu sesión de Admin, guarda <code class="font-mono">ownerEmail</code> y <code class="font-mono">ownerUid</code> en <code class="font-mono">tarjetas/&lt;slug&gt;</code> y envía el enlace en español.</p>
+            <p class="text-[11.5px] text-slateBody">Crea su cuenta sin cerrar tu sesión de Admin, la vincula a esta tarjeta y le manda el correo en español para que cree su contraseña.</p>
           </div>
         </div>
 
         <form id="tarjetaForm" class="space-y-5">
 
-          <!-- 1. Identidad -->
+          <!-- 1. Nombre -->
           <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
             <div>
               <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Identidad</p>
-              <h2 class="text-lg font-bold text-ink tracking-tighter2">Perfil y tarjeta 3D</h2>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label class="lbl" for="cardNombre">Nombre o marca (Hero)</label>
-                <input id="cardNombre" class="inp" type="text" placeholder="Ej. Go-Vex" />
-              </div>
-              <div>
-                <label class="lbl" for="cardPuesto">Puesto / Giro / Eslogan</label>
-                <input id="cardPuesto" class="inp" type="text" placeholder="Ej. Tecnología NFC · Marketing Digital" />
-              </div>
-              <div>
-                <label class="lbl" for="cardFranja">Franja inferior de la tarjeta 3D</label>
-                <input id="cardFranja" class="inp" type="text" placeholder="Ej. Go-Vex · Morelia" />
-              </div>
-              <div>
-                <label class="lbl" for="cardReverso">Etiqueta del reverso 3D</label>
-                <input id="cardReverso" class="inp" type="text" placeholder="Ej. Tecnología NFC" />
-              </div>
+              <h2 class="text-lg font-bold text-ink tracking-tighter2">Nombre en la tarjeta</h2>
             </div>
 
             <div>
-              <label class="lbl" for="cardFooter">Pie de página</label>
-              <input id="cardFooter" class="inp" type="text" placeholder="Ej. Go-Vex · Morelia, Michoacán" />
+              <label class="lbl" for="cardNombre">Nombre o marca</label>
+              <input id="cardNombre" class="inp" type="text" placeholder="Ej. Carlos Mendoza" />
             </div>
           </div>
 
-          <!-- 2. Botón Principal del Hero -->
-          <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
-            <div>
-              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Botón negro superior</p>
-              <h2 class="text-lg font-bold text-ink tracking-tighter2">Acción principal del Hero</h2>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label class="lbl" for="heroBtnTipo">Tipo de botón principal</label>
-                <select id="heroBtnTipo" class="inp bg-white cursor-pointer">
-                  <option value="contacto">Guardar contacto (vCard / Teléfono)</option>
-                  <option value="resena">Déjanos una reseña (Google Maps)</option>
-                </select>
-              </div>
-              <div>
-                <label class="lbl" for="heroBtnTexto">Texto del botón</label>
-                <input id="heroBtnTexto" class="inp" type="text" placeholder="Guardar contacto" />
-              </div>
-            </div>
-
-            <div id="resenaUrlWrap" class="hidden">
-              <label class="lbl" for="heroResenaUrl">Link de reseñas de Google Maps</label>
-              <input id="heroResenaUrl" class="inp" type="url" placeholder="https://www.google.com/maps/place/..." />
-            </div>
-          </div>
-
-          <!-- 3. Teléfonos, Correo y vCard -->
-          <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
-            <div>
-              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Contacto directo</p>
-              <h2 class="text-lg font-bold text-ink tracking-tighter2">Teléfonos, correo y vCard</h2>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label class="lbl" for="contactFullName">Nombre en agenda (vCard)</label>
-                <input id="contactFullName" class="inp" type="text" placeholder="Ej. Go-Vex" />
-              </div>
-              <div>
-                <label class="lbl" for="contactOrg">Empresa / Organización</label>
-                <input id="contactOrg" class="inp" type="text" placeholder="Ej. Go-Vex · Tecnología NFC" />
-              </div>
-              <div>
-                <label class="lbl" for="contactEmail">Correo electrónico (opcional)</label>
-                <input id="contactEmail" class="inp" type="email" placeholder="contacto@tuempresa.com" />
-              </div>
-              <div>
-                <label class="lbl" for="ubicacionCiudad">Ciudad / Zona (opcional)</label>
-                <input id="ubicacionCiudad" class="inp" type="text" placeholder="Ej. Morelia, Mich." />
-              </div>
-            </div>
-
-            <div>
-              <label class="lbl" for="ubicacionMaps">Link de Google Maps (opcional, agrega botón Ubicación)</label>
-              <input id="ubicacionMaps" class="inp" type="url" placeholder="https://maps.app.goo.gl/..." />
-            </div>
-
-            <div class="pt-3 border-t border-hairline space-y-2.5">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <label class="lbl mb-0">Teléfono(s) para llamar y guardar</label>
-                  <p class="text-[11px] text-slateBody">Exactamente <strong>10 dígitos</strong>. Con 1 actúa directo · con 2+ muestra selector.</p>
-                </div>
-                <button id="btnAddContactPhone" type="button" class="inline-flex items-center justify-center px-3 min-h-[34px] rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-xs font-semibold transition-colors">+ Agregar teléfono</button>
-              </div>
-              <div id="contactPhonesList" class="space-y-2.5"></div>
-              <p id="contactPhonesEmpty" class="hidden text-xs text-slateBody bg-surfaceLight border border-dashed border-hairline rounded-xl p-3 text-center">No hay teléfonos agregados.</p>
-            </div>
-          </div>
-
-          <!-- 4. WhatsApp -->
+          <!-- 2. Teléfonos (Llamar + Guardar contacto) -->
           <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Mensajería</p>
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Llamar y guardar contacto</p>
+                <h2 class="text-lg font-bold text-ink tracking-tighter2">Teléfono(s)</h2>
+                <p class="text-[11px] text-slateBody mt-0.5">Exactamente <strong>10 dígitos</strong>. Con 1 actúa directo · con 2 o más muestra selector.</p>
+              </div>
+              <button id="btnAddContactPhone" type="button" class="inline-flex items-center justify-center px-3 min-h-[34px] rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-xs font-semibold transition-colors shrink-0">+ Agregar teléfono</button>
+            </div>
+            <div id="contactPhonesList" class="space-y-2.5"></div>
+            <p id="contactPhonesEmpty" class="hidden text-xs text-slateBody bg-surfaceLight border border-dashed border-hairline rounded-xl p-3 text-center">No hay teléfonos agregados.</p>
+          </div>
+
+          <!-- 3. WhatsApp -->
+          <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Botón verde</p>
                 <h2 class="text-lg font-bold text-ink tracking-tighter2">WhatsApp</h2>
-                <p class="text-[11px] text-slateBody mt-0.5">Exactamente <strong>10 dígitos</strong>. Con 1 abre chat directo · con 2+ muestra selector.</p>
+                <p class="text-[11px] text-slateBody mt-0.5">Exactamente <strong>10 dígitos</strong>. Con 1 abre el chat directo · con 2 o más muestra selector.</p>
               </div>
               <button id="btnAddWhatsapp" type="button" class="inline-flex items-center justify-center px-3 min-h-[34px] rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-xs font-semibold transition-colors shrink-0">+ Agregar WhatsApp</button>
             </div>
             <div id="whatsappsList" class="space-y-2.5"></div>
             <p id="whatsappsEmpty" class="hidden text-xs text-slateBody bg-surfaceLight border border-dashed border-hairline rounded-xl p-3 text-center">No hay números de WhatsApp agregados.</p>
-            <div>
-              <label class="lbl" for="waMensaje">Mensaje predeterminado (opcional)</label>
-              <input id="waMensaje" class="inp" type="text" placeholder="Hola, vi tu tarjeta digital..." />
-            </div>
           </div>
 
-          <!-- 5. Redes sociales (aparecen como tarjetas Bento al girar la tarjeta 3D) -->
+          <!-- 4. Redes sociales -->
           <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
             <div>
-              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Cajón Bento al girar</p>
-              <h2 class="text-lg font-bold text-ink tracking-tighter2">Redes sociales y sitio web</h2>
-              <p class="text-[11px] text-slateBody mt-0.5">Se ajustan automáticamente (1, 2, 3 o 4+ sin dejar huecos). Lo que dejes vacío no aparece.</p>
+              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Perfiles</p>
+              <h2 class="text-lg font-bold text-ink tracking-tighter2">Redes sociales</h2>
+              <p class="text-[11px] text-slateBody mt-0.5">Deja en blanco las que no uses; la tarjeta se acomoda sola sin dejar espacios vacíos.</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
                 <label class="lbl" for="redInstagram">Instagram (URL o @usuario)</label>
-                <input id="redInstagram" class="inp" type="text" placeholder="https://www.instagram.com/govex.morelia/" />
-              </div>
-              <div>
-                <label class="lbl" for="redInstagramHandle">Texto corto Instagram (ej. @govex.morelia)</label>
-                <input id="redInstagramHandle" class="inp" type="text" placeholder="@govex.morelia" />
+                <input id="redInstagram" class="inp" type="text" placeholder="https://instagram.com/tuusuario" />
               </div>
               <div>
                 <label class="lbl" for="redFacebook">Facebook (URL)</label>
-                <input id="redFacebook" class="inp" type="url" placeholder="https://www.facebook.com/..." />
-              </div>
-              <div>
-                <label class="lbl" for="redFacebookNombre">Texto corto Facebook (ej. Go-Vex)</label>
-                <input id="redFacebookNombre" class="inp" type="text" placeholder="Go-Vex" />
+                <input id="redFacebook" class="inp" type="url" placeholder="https://facebook.com/tupagina" />
               </div>
               <div>
                 <label class="lbl" for="redTiktok">TikTok (URL o @usuario)</label>
-                <input id="redTiktok" class="inp" type="text" placeholder="https://tiktok.com/@usuario" />
-              </div>
-              <div>
-                <label class="lbl" for="redLinkedin">LinkedIn (URL o usuario)</label>
-                <input id="redLinkedin" class="inp" type="text" placeholder="https://linkedin.com/in/perfil" />
-              </div>
-              <div class="sm:col-span-2">
-                <label class="lbl" for="redWeb">Sitio web / Portafolio (URL)</label>
-                <input id="redWeb" class="inp" type="text" placeholder="https://go-vex.mx" />
+                <input id="redTiktok" class="inp" type="text" placeholder="https://tiktok.com/@tuusuario" />
               </div>
             </div>
           </div>
 
-          <!-- 6. Colores y acento -->
-          <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
-            <div>
-              <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Apariencia</p>
-              <h2 class="text-lg font-bold text-ink tracking-tighter2">Colores y acento</h2>
-            </div>
-
-            <div class="flex flex-wrap gap-2">
-              <button type="button" class="theme-preset" data-preset="govex">
-                <span class="w-3 h-3 rounded-full bg-[#131B2C] inline-block"></span>
-                <span>Go-Vex · Azul</span>
-              </button>
-              <button type="button" class="theme-preset" data-preset="marino">
-                <span class="w-3 h-3 rounded-full bg-[#16222F] inline-block"></span>
-                <span>Marino · Teal</span>
-              </button>
-              <button type="button" class="theme-preset" data-preset="esmeralda">
-                <span class="w-3 h-3 rounded-full bg-[#064E3B] inline-block"></span>
-                <span>Esmeralda</span>
-              </button>
-              <button type="button" class="theme-preset" data-preset="grafito">
-                <span class="w-3 h-3 rounded-full bg-[#18181B] inline-block"></span>
-                <span>Grafito</span>
-              </button>
-              <button type="button" class="theme-preset" data-preset="vino">
-                <span class="w-3 h-3 rounded-full bg-[#5B1A2B] inline-block"></span>
-                <span>Vino</span>
-              </button>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <div>
-                <label class="lbl" for="temaHeroStart">Cabecera (inicio)</label>
-                <div class="flex items-center gap-2">
-                  <input id="temaHeroStartPicker" type="color" class="color-swatch" value="#131B2C" />
-                  <input id="temaHeroStart" class="inp font-mono" type="text" placeholder="#131B2C" />
-                </div>
-              </div>
-              <div>
-                <label class="lbl" for="temaHeroEnd">Cabecera (fin)</label>
-                <div class="flex items-center gap-2">
-                  <input id="temaHeroEndPicker" type="color" class="color-swatch" value="#090D16" />
-                  <input id="temaHeroEnd" class="inp font-mono" type="text" placeholder="#090D16" />
-                </div>
-              </div>
-              <div>
-                <label class="lbl" for="temaAccent">Color de acento</label>
-                <div class="flex items-center gap-2">
-                  <input id="temaAccentPicker" type="color" class="color-swatch" value="#2563EB" />
-                  <input id="temaAccent" class="inp font-mono" type="text" placeholder="#2563EB" />
-                </div>
-              </div>
-              <div>
-                <label class="lbl" for="temaTint">Fondo suave de íconos</label>
-                <div class="flex items-center gap-2">
-                  <input id="temaTintPicker" type="color" class="color-swatch" value="#EFF6FF" />
-                  <input id="temaTint" class="inp font-mono" type="text" placeholder="#EFF6FF" />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 7. Cuentas para transferencias -->
+          <!-- 5. Cuentas para transferencias -->
           <div class="bg-white border border-hairline rounded-2xl shadow-card p-5 sm:p-6 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Pagos (opcional)</p>
+                <p class="text-[11px] font-semibold uppercase tracking-widest text-brand">Pagos</p>
                 <h2 class="text-lg font-bold text-ink tracking-tighter2">Cuentas para transferencias</h2>
-                <p class="text-[11px] text-slateBody mt-0.5">CLABE: <strong>18 dígitos</strong> · Cuenta: <strong>10 dígitos</strong> · Tarjeta: <strong>16 dígitos</strong>. Con 0 se oculta · con 1 abre directo · con 2+ muestra selector.</p>
+                <p class="text-[11px] text-slateBody mt-0.5">CLABE: <strong>18 dígitos exactos</strong> · Cuenta: <strong>10 dígitos</strong> · Tarjeta: <strong>16 dígitos</strong>.</p>
               </div>
               <button id="btnAddCuenta" type="button" class="inline-flex items-center justify-center px-3.5 min-h-[38px] rounded-xl bg-surfaceLight hover:bg-slate-200/70 border border-hairline text-ink text-xs font-semibold transition-colors">+ Agregar cuenta</button>
             </div>
@@ -518,12 +352,31 @@
     const COLLECTION_NAME = "tarjetas";
     const ADMIN_UID = "ZA8ZHh7ZTuf0cGZQXn47wfVFuC63";
 
-    const THEME_PRESETS = {
-      govex:     { heroStart: "#131B2C", heroEnd: "#090D16", brandAccent: "#2563EB", brandTint: "#EFF6FF" },
-      marino:    { heroStart: "#16222F", heroEnd: "#0F172A", brandAccent: "#1E98A8", brandTint: "#E8F6F8" },
-      esmeralda: { heroStart: "#064E3B", heroEnd: "#022C22", brandAccent: "#047857", brandTint: "#ECFDF5" },
-      grafito:   { heroStart: "#27272A", heroEnd: "#09090B", brandAccent: "#3F3F46", brandTint: "#F4F4F5" },
-      vino:      { heroStart: "#5B1A2B", heroEnd: "#2D0B14", brandAccent: "#9D2449", brandTint: "#FDF2F5" },
+    // Precarga de respaldo si el documento aún no se ha guardado en Firestore
+    const DEFAULTS_BY_SLUG = {
+      "tarjeta-demo": {
+        nombre: "Carlos Mendoza",
+        contacto: {
+          telefonos: [{ label: "Oficina", phone: "524430001234" }]
+        },
+        redes: {
+          whatsapp: "524430001234",
+          whatsapps: [{ label: "WhatsApp", phone: "524430001234" }],
+          instagram: "https://www.instagram.com/govex.morelia/",
+          facebook: "https://www.facebook.com/profile.php?id=61596760545010&locale=es_LA",
+          tiktok: ""
+        },
+        cuentas: [
+          {
+            banco: "Nu Bank",
+            etiqueta: "Nu",
+            titular: "Carlos Mendoza Demo",
+            clabe: "638180000183001234",
+            secondaryLabel: "Número de Cuenta",
+            secondaryValue: ""
+          }
+        ]
+      }
     };
 
     const app = initializeApp(firebaseConfig);
@@ -560,16 +413,6 @@
       renderCuentas();
       requestAnimationFrame(() => document.body.classList.add("app-ready"));
     }, 40);
-
-    // Toggle mostrar/ocultar URL de reseña
-    function syncHeroBtnMode() {
-      const isResena = $("heroBtnTipo").value === "resena";
-      $("resenaUrlWrap").classList.toggle("hidden", !isResena);
-      if (!$("heroBtnTexto").value.trim() || $("heroBtnTexto").value === "Guardar contacto" || $("heroBtnTexto").value === "Déjanos una reseña") {
-        $("heroBtnTexto").value = isResena ? "Déjanos una reseña" : "Guardar contacto";
-      }
-    }
-    $("heroBtnTipo").addEventListener("change", syncHeroBtnMode);
 
     // Toggle contraseña login
     const toggleBtn = $("togglePasswordBtn");
@@ -621,28 +464,6 @@
       else if (len === exact) { counterEl.textContent = `${len}/${exact} ✓`; counterEl.className = "text-[11px] font-mono font-semibold text-emerald-600"; }
       else { counterEl.textContent = `${len}/${exact}`; counterEl.className = "text-[11px] font-mono font-semibold text-rose-600"; }
     }
-
-    function bindColorPair(pickerId, textId) {
-      const picker = $(pickerId), text = $(textId);
-      picker.addEventListener("input", () => { text.value = picker.value.toUpperCase(); });
-      text.addEventListener("input", () => { if (/^#[0-9a-fA-F]{6}$/.test(text.value.trim())) picker.value = text.value.trim(); });
-    }
-    bindColorPair("temaHeroStartPicker", "temaHeroStart");
-    bindColorPair("temaHeroEndPicker", "temaHeroEnd");
-    bindColorPair("temaAccentPicker", "temaAccent");
-    bindColorPair("temaTintPicker", "temaTint");
-
-    function applyThemeInputs(t = {}) {
-      const hs = t.heroStart || "#131B2C", he = t.heroEnd || "#090D16", ac = t.brandAccent || "#2563EB", ti = t.brandTint || "#EFF6FF";
-      $("temaHeroStart").value = hs; $("temaHeroEnd").value = he; $("temaAccent").value = ac; $("temaTint").value = ti;
-      if (/^#[0-9a-fA-F]{6}$/.test(hs)) $("temaHeroStartPicker").value = hs;
-      if (/^#[0-9a-fA-F]{6}$/.test(he)) $("temaHeroEndPicker").value = he;
-      if (/^#[0-9a-fA-F]{6}$/.test(ac)) $("temaAccentPicker").value = ac;
-      if (/^#[0-9a-fA-F]{6}$/.test(ti)) $("temaTintPicker").value = ti;
-    }
-    document.querySelectorAll(".theme-preset").forEach((btn) => {
-      btn.addEventListener("click", () => { const p = THEME_PRESETS[btn.dataset.preset]; if (p) applyThemeInputs(p); });
-    });
 
     function renderPhoneList({ arr, listId, emptyId, prefixLabel, placeholderLabel, onChange }) {
       const list = $(listId);
@@ -714,7 +535,7 @@
         };
 
         const row = document.createElement("div"); row.className = "grid grid-cols-1 sm:grid-cols-2 gap-3";
-        row.append(mkInput("Banco / App", "banco", "Ej. Nu Bank, BBVA, Banamex"), mkInput("Etiqueta (opcional)", "etiqueta", "Ej. Personal / Fiscal"));
+        row.append(mkInput("Banco / App", "banco", "Ej. Nu Bank, BBVA, Banorte"), mkInput("Etiqueta (opcional)", "etiqueta", "Ej. SPEI"));
 
         const clabeWrap = document.createElement("div");
         const clabeHead = document.createElement("div"); clabeHead.className = "flex items-center justify-between gap-2 mb-1";
@@ -754,55 +575,45 @@
         secInp.addEventListener("input", (e) => { const clean = e.target.value.replace(/\D/g, "").slice(0, curExact); e.target.value = clean; cuentas[idx].secondaryValue = clean; updateDigitCounter(secCnt, clean.length, curExact); });
         secWrap.append(secHead, secInp);
 
-        box.append(top, row, mkInput("Titular", "titular", "Nombre completo"), clabeWrap, secWrap, mkInput("RFC (opcional)", "rfc", "Ej. XAXX010101000", "font-mono uppercase"));
+        box.append(top, row, mkInput("Titular", "titular", "Nombre completo"), clabeWrap, secWrap);
         list.append(box);
       });
     }
-    $("btnAddCuenta").addEventListener("click", () => { cuentas.push({ banco: "", etiqueta: "", titular: "", clabe: "", secondaryLabel: "Número de Cuenta", secondaryValue: "", rfc: "" }); renderCuentas(); });
+    $("btnAddCuenta").addEventListener("click", () => { cuentas.push({ banco: "", etiqueta: "", titular: "", clabe: "", secondaryLabel: "Número de Cuenta", secondaryValue: "" }); renderCuentas(); });
 
-    function fillFormFromData(d = {}) {
-      const ct = d.contacto || {}, ub = d.ubicacion || {}, rd = d.redes || {}, bp = d.botonPrincipal || {};
-      $("cardNombre").value = d.nombre || "";
-      $("cardPuesto").value = d.puesto || "";
-      $("cardFranja").value = d.franjaNombre || d.nombre || "";
-      $("cardReverso").value = d.reversoEtiqueta || d.puesto || "";
-      $("cardFooter").value = d.footerText || "";
+    function fillFormFromData(d = {}, def = {}) {
+      const ctDoc = d.contacto || {}, ctDef = def.contacto || {};
+      const rdDoc = d.redes || {}, rdDef = def.redes || {};
+
+      $("cardNombre").value = d.nombre !== undefined ? d.nombre : (def.nombre || "");
       if ($("ownerEmailInput")) $("ownerEmailInput").value = d.ownerEmail || "";
 
-      $("heroBtnTipo").value = bp.tipo === "resena" ? "resena" : "contacto";
-      $("heroBtnTexto").value = bp.texto || (bp.tipo === "resena" ? "Déjanos una reseña" : "Guardar contacto");
-      $("heroResenaUrl").value = bp.resenaUrl || "";
-      syncHeroBtnMode();
-
-      $("contactFullName").value = ct.nombre || d.nombre || "";
-      $("contactOrg").value = ct.organizacion || "";
-      $("contactEmail").value = ct.email || "";
-      $("ubicacionCiudad").value = ub.ciudad || "";
-      $("ubicacionMaps").value = ub.mapsUrl || "";
-
-      contactPhones = Array.isArray(ct.telefonos)
-        ? ct.telefonos.filter((p) => p && p.phone).map((p, i) => ({ label: p.label || `Teléfono ${i + 1}`, phone: formatPhoneForDisplay(p.phone).slice(0, 10) }))
-        : [];
+      if (Array.isArray(ctDoc.telefonos)) {
+        contactPhones = ctDoc.telefonos.filter((p) => p && p.phone).map((p, i) => ({ label: p.label || `Teléfono ${i + 1}`, phone: formatPhoneForDisplay(p.phone).slice(0, 10) }));
+      } else if (Array.isArray(ctDef.telefonos)) {
+        contactPhones = ctDef.telefonos.map((p, i) => ({ label: p.label || `Teléfono ${i + 1}`, phone: formatPhoneForDisplay(p.phone).slice(0, 10) }));
+      } else {
+        contactPhones = [];
+      }
       renderContactPhones();
 
-      if (Array.isArray(rd.whatsapps) && rd.whatsapps.some((w) => w && w.phone)) {
-        whatsapps = rd.whatsapps.filter((w) => w && w.phone).map((w, i) => ({ label: w.label || `WhatsApp ${i + 1}`, phone: formatPhoneForDisplay(w.phone).slice(0, 10) }));
-      } else if (rd.whatsapp && String(rd.whatsapp).trim()) {
-        whatsapps = [{ label: "WhatsApp 1", phone: formatPhoneForDisplay(rd.whatsapp).slice(0, 10) }];
-      } else { whatsapps = []; }
+      if (Array.isArray(rdDoc.whatsapps)) {
+        whatsapps = rdDoc.whatsapps.filter((w) => w && w.phone).map((w, i) => ({ label: w.label || `WhatsApp ${i + 1}`, phone: formatPhoneForDisplay(w.phone).slice(0, 10) }));
+      } else if (rdDoc.whatsapp && String(rdDoc.whatsapp).trim()) {
+        whatsapps = [{ label: "WhatsApp 1", phone: formatPhoneForDisplay(rdDoc.whatsapp).slice(0, 10) }];
+      } else if (Array.isArray(rdDef.whatsapps)) {
+        whatsapps = rdDef.whatsapps.map((w, i) => ({ label: w.label || `WhatsApp ${i + 1}`, phone: formatPhoneForDisplay(w.phone).slice(0, 10) }));
+      } else {
+        whatsapps = [];
+      }
       renderWhatsapps();
-      $("waMensaje").value = rd.whatsappMensaje || "";
 
-      $("redInstagram").value = rd.instagram || "";
-      $("redInstagramHandle").value = rd.instagramHandle || "";
-      $("redFacebook").value = rd.facebook || "";
-      $("redFacebookNombre").value = rd.facebookNombre || "";
-      $("redTiktok").value = rd.tiktok || "";
-      $("redLinkedin").value = rd.linkedin || "";
-      $("redWeb").value = rd.sitioWeb || "";
+      $("redInstagram").value = rdDoc.instagram !== undefined ? rdDoc.instagram : (rdDef.instagram || "");
+      $("redFacebook").value = rdDoc.facebook !== undefined ? rdDoc.facebook : (rdDef.facebook || "");
+      $("redTiktok").value = rdDoc.tiktok !== undefined ? rdDoc.tiktok : (rdDef.tiktok || "");
 
-      applyThemeInputs(d.tema || {});
-      cuentas = Array.isArray(d.cuentas) ? d.cuentas.map((c) => ({ ...c })) : [];
+      const srcCuentas = Array.isArray(d.cuentas) ? d.cuentas : (Array.isArray(def.cuentas) ? def.cuentas : []);
+      cuentas = srcCuentas.map((c) => ({ ...c }));
       renderCuentas();
     }
 
@@ -814,13 +625,19 @@
       syncBackLinks(id);
       hideToast();
 
+      const def = DEFAULTS_BY_SLUG[id] || {};
+
       try {
         const snap = await getDoc(doc(db, COLLECTION_NAME, id));
         if (!snap.exists()) {
           if (currentUser?.uid === ADMIN_UID) {
             currentOwnerUid = ADMIN_UID; currentOwnerEmail = "";
-            fillFormFromData({});
-            showToast(`"${id}" no existe aún en tarjetas. Al guardar se creará como Admin.`, "info", { bubble: true });
+            fillFormFromData({}, def);
+            if (Object.keys(def).length > 0) {
+              showToast(`"${id}" aún no está en Firestore. Se precargaron sus datos actuales — toca «Guardar cambios» para crearlo.`, "info", { bubble: true });
+            } else {
+              showToast(`"${id}" no existe aún. Al guardar se creará como Admin.`, "info", { bubble: true });
+            }
           } else {
             return showToast(`No se encontró la tarjeta "${id}".`, "err", { bubble: true });
           }
@@ -829,7 +646,7 @@
         const d = snap.data();
         currentOwnerUid = d.ownerUid || "";
         currentOwnerEmail = d.ownerEmail || "";
-        fillFormFromData(d);
+        fillFormFromData(d, def);
         showToast(`Tarjeta "${id}" cargada correctamente.`, "ok");
       } catch (err) {
         console.error(err);
@@ -875,30 +692,15 @@
       }
 
       $("btnSave").disabled = true;
+      const nombreVal = $("cardNombre").value.trim();
       const payload = {
-        nombre: $("cardNombre").value.trim(),
-        puesto: $("cardPuesto").value.trim(),
-        franjaNombre: $("cardFranja").value.trim(),
-        reversoEtiqueta: $("cardReverso").value.trim(),
-        footerText: $("cardFooter").value.trim(),
-        botonPrincipal: {
-          tipo: $("heroBtnTipo").value,
-          texto: $("heroBtnTexto").value.trim(),
-          resenaUrl: $("heroResenaUrl").value.trim()
-        },
+        nombre: nombreVal,
         contacto: {
-          nombre: $("contactFullName").value.trim(),
-          organizacion: $("contactOrg").value.trim(),
-          titulo: $("cardPuesto").value.trim(),
-          email: $("contactEmail").value.trim(),
+          nombre: nombreVal,
           telefonos: contactPhones.map((p, i) => {
             const full = formatPhoneForSave(p.phone);
             return full ? { label: (p.label || `Teléfono ${i + 1}`).trim(), phone: full, display: formatPhoneSpaced(full) } : null;
           }).filter(Boolean)
-        },
-        ubicacion: {
-          ciudad: $("ubicacionCiudad").value.trim(),
-          mapsUrl: $("ubicacionMaps").value.trim()
         },
         redes: {
           whatsapp: whatsapps.length > 0 ? formatPhoneForSave(whatsapps[0].phone) : "",
@@ -906,21 +708,9 @@
             const p = formatPhoneForSave(w.phone);
             return p ? { label: (w.label || `WhatsApp ${i + 1}`).trim(), phone: p, display: formatPhoneSpaced(p) } : null;
           }).filter(Boolean),
-          whatsappMensaje: $("waMensaje").value.trim(),
           instagram: $("redInstagram").value.trim(),
-          instagramHandle: $("redInstagramHandle").value.trim(),
           facebook: $("redFacebook").value.trim(),
-          facebookNombre: $("redFacebookNombre").value.trim(),
-          tiktok: $("redTiktok").value.trim(),
-          linkedin: $("redLinkedin").value.trim(),
-          sitioWeb: $("redWeb").value.trim()
-        },
-        tema: {
-          heroStart: $("temaHeroStart").value.trim() || "#131B2C",
-          heroEnd: $("temaHeroEnd").value.trim() || "#090D16",
-          brandAccent: $("temaAccent").value.trim() || "#2563EB",
-          brandTint: $("temaTint").value.trim() || "#EFF6FF",
-          themeColor: $("temaHeroStart").value.trim() || "#131B2C"
+          tiktok: $("redTiktok").value.trim()
         },
         cuentas: cuentas.map((c) => ({
           banco: (c.banco || "").trim(),
@@ -928,8 +718,7 @@
           titular: (c.titular || "").trim(),
           clabe: (c.clabe || "").trim(),
           secondaryLabel: (c.secondaryLabel || "Número de Cuenta").trim(),
-          secondaryValue: (c.secondaryValue || "").trim(),
-          rfc: (c.rfc || "").trim().toUpperCase()
+          secondaryValue: (c.secondaryValue || "").trim()
         })),
         updatedAt: serverTimestamp()
       };
@@ -991,7 +780,7 @@
         const patch = { ownerEmail: email, updatedAt: serverTimestamp() };
         if (createdUid) patch.ownerUid = createdUid;
         if (snap.exists()) await updateDoc(ref, patch);
-        else await setDoc(ref, { nombre: $("cardNombre").value.trim() || slug, puesto: $("cardPuesto").value.trim(), ownerUid: createdUid || currentUser.uid, ownerEmail: email, updatedAt: serverTimestamp() });
+        else await setDoc(ref, { nombre: $("cardNombre").value.trim() || slug, ownerUid: createdUid || currentUser.uid, ownerEmail: email, updatedAt: serverTimestamp() });
 
         currentOwnerEmail = email;
         if (createdUid) currentOwnerUid = createdUid;
